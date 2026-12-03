@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WintyFresh~💜 • Deer Fursona Reference & Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit for clean geometric headings, Inter for crisp body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI & social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        midnight: {
+                            950: '#070b12',
+                            900: '#0B111A',
+                            800: '#121b29',
+                            700: '#1b283b',
+                        },
+                        haze: {
+                            slate: '#5C6268',
+                            cream: '#E2D9C8',
+                            royal: '#1347A8',
+                            cyan: '#19B5D8',
+                            obsidian: '#141619',
+                            blush: '#E5A9A9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B111A;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Frosted Glassmorphism Card Styling */
+        .glass-card {
+            background: rgba(18, 27, 41, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(25, 181, 216, 0.14);
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(25, 181, 216, 0.42);
+            box-shadow: 0 18px 40px -12px rgba(19, 71, 168, 0.28);
+        }
+
+        /* Ambient Twilight Winter Forest Glow */
+        .ambient-bg {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(19, 71, 168, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(25, 181, 216, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(19, 71, 168, 0.14) 0%, transparent 50%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1b283b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #19B5D8;
+        }
+
+        /* Toast Animation */
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-active {
+            animation: toastSlide 0.25s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-haze-cyan/30 selection:text-white relative min-h-screen">
+
+    <!-- Background Audio Element (Justice - Starting From Zero (feat. Michael McDonald).mp3 at 65% Volume) -->
+    <audio id="bgMusicAudio" src="music/Justice - Starting From Zero (feat. Michael McDonald).mp3" loop preload="auto"></audio>
+
+    <!-- Background Falling Snow Canvas -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Glow Overlay -->
+    <div class="fixed inset-0 ambient-bg pointer-events-none z-0"></div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="glass-card border-haze-cyan/50 px-5 py-3 rounded-full flex items-center gap-3 shadow-2xl">
+            <i class="fa-solid fa-snowflake text-haze-cyan animate-spin" style="animation-duration: 6s;"></i>
+            <span id="toastMessage" class="text-sm font-medium text-white">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOP NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-midnight-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand / Sona Name -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-haze-royal to-haze-cyan p-[1px] shadow-md shadow-haze-royal/30 group-hover:scale-105 transition">
+                    <div class="w-full h-full rounded-[11px] bg-midnight-900 flex items-center justify-center text-haze-cream">
+                        <!-- Custom Deer Antler SVG -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21v-4a4 4 0 0 0-4-4H4a2 2 0 0 1-2-2V7"/>
+                            <path d="M5 13V9a2 2 0 0 1 2-2h1"/>
+                            <path d="M15 21v-4a4 4 0 0 1 4-4h1a2 2 0 0 0 2-2V7"/>
+                            <path d="M19 13V9a2 2 0 0 0-2-2h-1"/>
+                            <circle cx="12" cy="18" r="2" fill="#19B5D8" stroke="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="leading-tight whitespace-nowrap">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block">WintyFresh~💜</span>
+                    <span class="text-[11px] font-medium text-haze-cyan tracking-wider uppercase block">“Winty” • Buck</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300 whitespace-nowrap">
+                <a href="#bio" class="hover:text-haze-cyan transition">Bio & Notes</a>
+                <a href="#palette" class="hover:text-haze-cyan transition">Palette</a>
+                <a href="#spotlight" class="hover:text-haze-cyan transition">Ref & Stickers</a>
+                <a href="#gallery" class="hover:text-haze-cyan transition">Art Gallery</a>
+                <a href="portwatch.html" class="hover:text-haze-cyan transition flex items-center gap-1.5 text-sky-300">
+                    <i class="fa-solid fa-gauge-high text-xs text-haze-cyan"></i>
+                    <span>GTA VI Port</span>
+                </a>
+                <a href="#downloads" class="hover:text-haze-cyan transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-lock text-xs text-haze-cyan"></i>
+                    <span>Downloads</span>
+                </a>
+                <a href="#socials" class="hover:text-haze-cyan transition">Socials</a>
+            </nav>
+
+            <!-- Controls: Music Toggle, Snow Toggle, PayPal Donate & Discord Server Link -->
+            <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <button id="toggleMusicBtn" title="Justice - Starting From Zero (feat. Michael McDonald) (65% Volume)" class="px-3 py-2 rounded-xl bg-haze-cyan/15 hover:bg-haze-cyan/25 border border-haze-cyan/35 text-haze-cyan text-xs font-medium flex items-center gap-1.5 transition">
+                    <i id="musicBtnIcon" class="fa-solid fa-volume-high"></i>
+                    <span class="hidden sm:inline" id="musicBtnText">Music: On</span>
+                </button>
+                <button id="toggleSnowBtn" title="Toggle Background Snow" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-haze-cyan text-xs font-medium flex items-center gap-1.5 transition">
+                    <i class="fa-regular fa-snowflake"></i>
+                    <span class="hidden sm:inline" id="snowBtnText">Snow: On</span>
+                </button>
+                <a href="https://www.paypal.com/paypalme/wintyfresh" target="_blank" rel="noopener noreferrer" title="Donate via PayPal.Me" class="px-3.5 py-2 rounded-xl bg-[#0070E0] hover:bg-[#005EA6] text-white text-xs font-semibold shadow-md shadow-[#0070E0]/30 flex items-center gap-1.5 transition">
+                    <i class="fa-brands fa-paypal"></i>
+                    <span>Donate</span>
+                </a>
+                <a href="https://discord.gg/u7h5uXXh85" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-semibold shadow-md shadow-[#5865F2]/30 flex items-center gap-2 transition">
+                    <i class="fa-brands fa-discord"></i>
+                    <span class="hidden sm:inline">Discord Server</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-24 space-y-24">
+
+        <!-- =====================================================================
+             1. HERO PROFILE HEADER
+             ===================================================================== -->
+        <section>
+            <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <!-- Subtle Decorative Silhouette -->
+                <div class="absolute -right-8 -bottom-10 opacity-[0.04] pointer-events-none text-haze-cyan">
+                    <i class="fa-solid fa-snowflake text-[260px]"></i>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Featured Avatar Portrait Slot -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative group w-64 h-64 sm:w-72 sm:h-72">
+                            <!-- Electric Royal Blue & Glacial Cyan Glow Ring -->
+                            <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-haze-royal via-haze-cyan to-haze-cream opacity-65 blur-md group-hover:opacity-95 transition duration-500"></div>
+                            
+                            <!-- Avatar Frame: Tries local `images/icon.jpg`, falls back seamlessly to custom SVG portrait of Winty -->
+                            <div id="heroAvatarContainer" class="relative w-full h-full rounded-3xl overflow-hidden bg-midnight-800 border-2 border-white/15 shadow-2xl flex items-center justify-center">
+                                <img 
+                                    id="heroAvatarImg"
+                                    src="images/icon.jpg" 
+                                    alt="WintyFresh~💜 Avatar Portrait" 
+                                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                                    onerror="renderFallbackAvatar(this)"
+                                >
+                                <!-- Status Badge -->
+                                <div class="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-midnight-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs">
+                                    <span class="flex items-center gap-2 text-haze-cyan font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-haze-cyan animate-pulse"></span>
+                                        WintyFresh~💜
+                                    </span>
+                                    <span class="text-haze-cream/80 font-mono text-[11px]">wintyfresh.xyz</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Character Intro & Badges -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+                            <span class="px-3 py-1 rounded-full bg-haze-royal/25 border border-haze-royal/50 text-sky-300 text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-paw text-haze-cyan"></i> Deer / Buck
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-haze-cyan/15 border border-haze-cyan/35 text-haze-cyan text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-palette"></i> Ref Sheet & Art Archive
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-haze-cream text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-snowflake text-sky-400"></i> Official Portfolio
+                            </span>
+                        </div>
+
+                        <div>
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                                Winty<span class="text-transparent bg-clip-text bg-gradient-to-r from-haze-cyan via-sky-300 to-haze-cream">Fresh~💜</span>
+                            </h1>
+                            <p class="mt-2 font-display text-lg sm:text-xl font-semibold text-haze-cream/90">
+                                Alias: <span class="text-haze-cyan">“Winty”</span> • Frosty White-Tailed Forest Buck
+                            </p>
+                            <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                A slate-grey buck sporting a bold electric royal blue mohawk, dorsal mane stripe, cream antlers, and white fawn spots. Welcome to my official character reference sheet, color palette, and art archive.
+                            </p>
+                        </div>
+
+                        <!-- Quick Jump Buttons -->
+                        <div class="pt-1 flex flex-wrap justify-center lg:justify-start gap-3">
+                            <a href="#palette" class="px-5 py-3 rounded-xl bg-gradient-to-r from-haze-royal to-haze-cyan hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-haze-royal/30 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-eye-dropper"></i>
+                                <span>Color Swatches</span>
+                            </a>
+                            <a href="#spotlight" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm flex items-center gap-2 transition">
+                                <i class="fa-solid fa-id-card text-haze-cyan"></i>
+                                <span>Ref Sheet & Stickers</span>
+                            </a>
+                            <a href="#gallery" class="px-5 py-3 rounded-xl bg-midnight-800/90 hover:bg-midnight-700 border border-white/10 text-haze-cream font-semibold text-sm flex items-center gap-2 transition">
+                                <i class="fa-regular fa-images text-sky-400"></i>
+                                <span>Browse Gallery</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             2. CHARACTER BIO & ANATOMY / DESIGN NOTES
+             ===================================================================== -->
+        <section id="bio" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Character Profile & Artist Guide</p>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1">Bio & Design Notes</h2>
+                </div>
+                <p class="text-sm text-slate-400">Everything artists and friends need to know about Winty</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Column: Personality, Species & Vibes -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-haze-royal/25 border border-haze-royal/40 text-haze-cyan flex items-center justify-center">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Personality & Vibes</h3>
+                                <p class="text-xs text-slate-400">He / Him • Chill, Playful & Cozy</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Winty is a laid-back, expressive deer buck with a penchant for crisp twilight walks, cozy sweaters, stargazing, and hanging out with friends. Whether sporting a cheeky grin or a curious head-tilt, he brings cool winter colors paired with warm, approachable energy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-lg bg-haze-royal/20 border border-haze-royal/40 text-sky-300 text-xs font-medium">#TwilightDeer</span>
+                            <span class="px-3 py-1 rounded-lg bg-haze-cyan/15 border border-haze-cyan/30 text-haze-cyan text-xs font-medium">#ChillVibes</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-haze-cream text-xs font-medium">#WintyFresh</span>
+                        </div>
+                    </div>
+
+                    <!-- Likes & Quick Facts -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-4">
+                        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-heart text-haze-blush"></i> Favorites & Aesthetics
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-snowflake text-haze-cyan text-xs"></i>
+                                <span>Starry winter nights, snowy bridges & warm coffee</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-shirt text-sky-400 text-xs"></i>
+                                <span>Cozy sweaters, scarves, or stylish casual wear</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-gamepad text-indigo-400 text-xs"></i>
+                                <span>Gaming sessions, Telegram stickers & fursona art</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-cannabis text-emerald-400 text-xs"></i>
+                                <span>Smoking weed</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-shield-halved text-amber-400 text-xs"></i>
+                                <span>Battling Frills on a daily basis</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Detailed Anatomy & Artist Drawing Checklist -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-haze-cyan/15 border border-haze-cyan/30 text-haze-cyan flex items-center justify-center">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white">Artist Drawing Notes</h3>
+                                <p class="text-xs text-slate-400">Key anatomical markings & features to include</p>
+                            </div>
+                        </div>
+                        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-haze-cream/10 border border-haze-cream/25 text-haze-cream text-xs font-semibold">
+                            Must-Have Details
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Note 1: Royal Blue Mohawk & Dorsal Stripe -->
+                        <div class="p-4 rounded-xl bg-midnight-900/70 border border-white/5 hover:border-haze-royal/50 transition space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#1347A8] ring-2 ring-white/20"></span>
+                                <h4 class="font-display font-bold text-white text-sm">Royal Blue Mane & Tail Tip</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Vibrant electric royal blue (<code class="text-haze-cyan">#1347A8</code>) mohawk hair tuft on top of the head that continues down the spine as a dorsal stripe/mane, matching the blue fur on the tail tip and inner ear fluff.
+                            </p>
+                        </div>
+
+                        <!-- Note 2: White/Cream Fawn Back Spots -->
+                        <div class="p-4 rounded-xl bg-midnight-900/70 border border-white/5 hover:border-haze-cream/40 transition space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#E2D9C8] ring-2 ring-white/20"></span>
+                                <h4 class="font-display font-bold text-white text-sm">Fawn Back Spots</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Distinct frost-cream/white fawn spots running organically down both sides of his slate-grey back alongside the royal blue dorsal mane.
+                            </p>
+                        </div>
+
+                        <!-- Note 3: Muzzle Bridge & Nose -->
+                        <div class="p-4 rounded-xl bg-midnight-900/70 border border-white/5 hover:border-haze-cyan/40 transition space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#141619] ring-2 ring-white/30"></span>
+                                <h4 class="font-display font-bold text-white text-sm">Muzzle & Nose Markings</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Obsidian black (<code class="text-haze-cyan">#141619</code>) deer nose with a dark marking extending slightly up the muzzle bridge, paired with a cream (<code class="text-haze-cyan">#E2D9C8</code>) lower muzzle, chin, and throat.
+                            </p>
+                        </div>
+
+                        <!-- Note 4: Antlers, Ears & Eyes -->
+                        <div class="p-4 rounded-xl bg-midnight-900/70 border border-white/5 hover:border-haze-cyan/40 transition space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#19B5D8] ring-2 ring-white/20"></span>
+                                <h4 class="font-display font-bold text-white text-sm">Antlers, Ear Tips & Eyes</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Branched cream-white antlers, large deer ears with cream tips, blush pink (<code class="text-haze-cyan">#E5A9A9</code>) inner ears, royal blue ear fluff, and bright glacial cyan (<code class="text-haze-cyan">#19B5D8</code>) eyes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. INTERACTIVE COLOR PALETTE SWATCHES
+             ===================================================================== -->
+        <section id="palette" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Exact Reference Hex Codes</p>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1">Official Color Palette</h2>
+                </div>
+                <p class="text-sm text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy text-haze-cyan"></i> Click any swatch card to copy its HEX code
+                </p>
+            </div>
+
+            <!-- 6 Swatch Cards Injected via JavaScript -->
+            <div id="paletteGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Swatches rendered here -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. REFERENCE SHEET & TELEGRAM STICKER PACK SPOTLIGHT
+             ===================================================================== -->
+        <section id="spotlight" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Essential Resources</p>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1">Ref Sheet & Sticker Pack</h2>
+                </div>
+                <a href="#gallery" class="text-sm font-semibold text-haze-cyan hover:text-sky-300 flex items-center gap-1.5 transition">
+                    <span>Browse All Artworks Below</span>
+                    <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Spotlight Card 1: Winters Haze Ref Sheet -->
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col">
+                    <div onclick="openLightboxById('refsheet')" class="relative aspect-[16/10] bg-midnight-950 overflow-hidden cursor-pointer group">
+                        <img 
+                            src="images/refsheet.jpg" 
+                            alt="WintyFresh~💜 Official Reference Sheet" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            onerror="renderSvgCardFallback(this, 'refsheet')"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold backdrop-blur-md">
+                            Questionable • By Konicoon
+                        </span>
+                        <button class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-xl bg-midnight-950/85 hover:bg-haze-cyan hover:text-midnight-950 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-expand"></i>
+                            <span>Inspect Full Screen</span>
+                        </button>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white">Winters Haze Ref Sheet</h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Full front and back turnaround by <span class="text-haze-cyan font-semibold">Konicoon</span> showing Winty’s slate-grey fur, royal blue dorsal mane stripe, cream antlers, fawn back spots, and exact color callouts.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 font-mono">File: images/refsheet.jpg</span>
+                            <button onclick="openLightboxById('refsheet')" class="text-haze-cyan hover:underline font-semibold">View Reference →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spotlight Card 2: Telegram Sticker Pack #1 -->
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col">
+                    <div onclick="openLightboxById('stickers')" class="relative aspect-[16/10] bg-midnight-950 overflow-hidden cursor-pointer group">
+                        <img 
+                            src="images/stickers.jpg" 
+                            alt="Telegram Sticker Pack #1 by GlowingLeem" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            onerror="renderSvgCardFallback(this, 'stickers')"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-semibold backdrop-blur-md">
+                            Sticker Pack • By GlowingLeem
+                        </span>
+                        <button class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-xl bg-midnight-950/85 hover:bg-haze-cyan hover:text-midnight-950 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-expand"></i>
+                            <span>Inspect Full Screen</span>
+                        </button>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white">Telegram Sticker Pack #1</h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Expressive custom sticker set illustrated by <span class="text-haze-cyan font-semibold">GlowingLeem</span> featuring Winty’s signature reactions, ears, and royal blue mohawk.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 font-mono">File: images/stickers.jpg</span>
+                            <button onclick="openLightboxById('stickers')" class="text-haze-cyan hover:underline font-semibold">View Stickers →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. FILTERABLE ART PORTFOLIO GALLERY (WITH SFW / 18+ SAFETY TOGGLE)
+             ===================================================================== -->
+        <section id="gallery" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-haze-cyan">WintyFresh~💜 Art Archive</p>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1">Art Portfolio Gallery</h2>
+                </div>
+
+                <!-- Filter Controls & Content Rating Toggle -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Category Pills -->
+                    <div class="flex flex-wrap gap-1.5 p-1 rounded-2xl bg-midnight-900/90 border border-white/10" id="galleryFilters">
+                        <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl bg-haze-cyan text-midnight-950 font-bold text-xs transition">All</button>
+                        <button data-filter="ref-stickers" class="filter-btn px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white font-medium text-xs transition">Ref & Stickers</button>
+                        <button data-filter="icons" class="filter-btn px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white font-medium text-xs transition">Icons & Headshots</button>
+                        <button data-filter="scenes" class="filter-btn px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white font-medium text-xs transition">Full Scenes</button>
+                    </div>
+
+                    <!-- SFW / Content Safety Mode Toggle -->
+                    <button id="sfwToggleBtn" class="px-4 py-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-2 transition">
+                        <i id="sfwToggleIcon" class="fa-solid fa-shield-halved"></i>
+                        <span id="sfwToggleLabel">SFW Only: ON</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Rating Legend Banner -->
+            <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="text-slate-400 font-semibold">Content Rating Tags:</span>
+                    <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Safe For Work</span>
+                    <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Questionable</span>
+                    <span class="flex items-center gap-1.5 text-rose-300"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Not Safe For Work</span>
+                </div>
+                <span id="galleryCountBadge" class="text-slate-400 font-mono">Showing SFW artworks</span>
+            </div>
+
+            <!-- Gallery Grid (Populated by JS) -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Art Cards Rendered Here -->
+            </div>
+
+            <!-- Official Archive Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-haze-royal/40 bg-gradient-to-r from-midnight-800/90 via-haze-royal/15 to-midnight-900/90 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-haze-royal/25 border border-haze-cyan/30 flex items-center justify-center text-haze-cyan text-2xl shrink-0">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">Official WintyFresh~💜 Art Archive</h3>
+                        <p class="text-sm text-slate-300 mt-1">
+                            Browse all completed commissions, reference sheets, and artist credits right here on <span class="text-haze-cyan font-medium">wintyfresh.xyz</span>—or hop into the Discord server to hang out!
+                        </p>
+                    </div>
+                </div>
+                <a href="https://discord.gg/u7h5uXXh85" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto justify-center px-6 py-3.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-sm shadow-lg shadow-[#5865F2]/30 flex items-center gap-2.5 shrink-0 transition">
+                    <i class="fa-brands fa-discord text-base"></i>
+                    <span>Join Discord Server</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. ENCRYPTED DOWNLOADS VAULT
+             ===================================================================== -->
+        <section id="downloads" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Encrypted File Repository</p>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1">Protected Downloads Vault</h2>
+                </div>
+                <p class="text-sm text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-key text-haze-cyan"></i> Encryption key required to unlock files
+                </p>
+            </div>
+
+            <!-- LOCKED STATE CARD -->
+            <div id="downloadsLockedCard" class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-6 border-haze-cyan/25">
+                <div class="w-16 h-16 rounded-2xl bg-haze-royal/25 border border-haze-cyan/40 text-haze-cyan flex items-center justify-center text-3xl mx-auto shadow-lg shadow-haze-royal/20">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-display text-2xl font-bold text-white">Enter Encryption Key</h3>
+                    <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                        This downloads vault is restricted. Enter the key below to unlock downloadable content!
+                    </p>
+                </div>
+
+                <form id="unlockDownloadsForm" class="max-w-lg mx-auto space-y-3">
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="encryptionKeyInput"
+                            placeholder="Paste encryption key here..."
+                            autocomplete="off"
+                            class="w-full pl-4 pr-12 py-3.5 rounded-xl bg-midnight-950/90 border border-white/15 focus:border-haze-cyan focus:outline-none text-sm font-mono text-white placeholder-slate-500 transition"
+                        >
+                        <button type="button" id="toggleKeyVisibilityBtn" title="Show/Hide Key" class="absolute right-3.5 text-slate-400 hover:text-haze-cyan transition">
+                            <i id="keyEyeIcon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="unlockErrorMsg" class="hidden text-xs font-semibold text-rose-400 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Invalid encryption key. Access denied.</span>
+                    </p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-haze-royal to-haze-cyan hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-haze-royal/30 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>Decrypt & Unlock Downloads</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- UNLOCKED STATE VAULT -->
+            <div id="downloadsUnlockedVault" class="hidden space-y-6">
+                <div class="glass-card rounded-2xl px-5 py-4 border-emerald-400/35 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
+                            <i class="fa-solid fa-shield-check"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-sm">Vault Decrypted • Access Granted</h3>
+                            <p class="text-xs text-emerald-200/80">Click any file below to download directly or open its Drive mirror</p>
+                        </div>
+                    </div>
+                    <button id="lockVaultBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-rose-500/20 border border-white/15 hover:border-rose-400/40 text-white hover:text-rose-200 text-xs font-semibold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Lock Vault</span>
+                    </button>
+                </div>
+
+                <!-- Downloadable Files Grid -->
+                <div id="downloadsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Files injected by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. SOCIAL LINKS, DONATE & CONTACT FOOTER
+             ===================================================================== -->
+        <section id="socials" class="scroll-mt-24">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
+                <div class="max-w-xl mx-auto space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Connect, Support & Follow</p>
+                    <h2 class="font-display text-3xl font-bold text-white">Find Winty Online</h2>
+                    <p class="text-sm text-slate-400">
+                        Feel free to reach out for art trades, commissions, support the site, or just say hi!
+                    </p>
+                </div>
+
+                <!-- Social & Support Buttons Grid -->
+                <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+                    <!-- PayPal.Me Donate Button -->
+                    <a href="https://www.paypal.com/paypalme/wintyfresh" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#0070E0] hover:bg-[#005EA6] text-white text-sm font-bold shadow-md shadow-[#0070E0]/30 flex items-center gap-2.5 transition">
+                        <i class="fa-brands fa-paypal text-lg"></i>
+                        <span>Donate via PayPal.Me</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-sky-200"></i>
+                    </a>
+
+                    <!-- Discord Server -->
+                    <a href="https://discord.gg/u7h5uXXh85" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white text-sm font-semibold shadow-md shadow-[#5865F2]/25 flex items-center gap-2.5 transition">
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        <span>Join Discord Server</span>
+                    </a>
+
+                    <!-- Discord Username (One-click Copy) -->
+                    <button onclick="copyText('gay_blue_weed_deer', 'Discord username copied: gay_blue_weed_deer')" class="px-5 py-3 rounded-xl bg-[#5865F2]/20 hover:bg-[#5865F2]/30 border border-[#5865F2]/40 text-white text-sm font-semibold flex items-center gap-2.5 transition">
+                        <i class="fa-brands fa-discord text-[#7289da] text-lg"></i>
+                        <span>Discord: gay_blue_weed_deer</span>
+                        <i class="fa-regular fa-copy text-xs text-slate-400"></i>
+                    </button>
+
+                    <!-- Fluxer Username (One-click Copy) -->
+                    <button onclick="copyText('Wintyfresh#0141', 'Fluxer username copied: Wintyfresh#0141')" class="px-5 py-3 rounded-xl bg-haze-royal/25 hover:bg-haze-royal/40 border border-haze-royal/50 text-white text-sm font-semibold flex items-center gap-2.5 transition">
+                        <i class="fa-solid fa-bolt text-haze-cyan text-lg"></i>
+                        <span>Fluxer: Wintyfresh#0141</span>
+                        <i class="fa-regular fa-copy text-xs text-slate-400"></i>
+                    </button>
+
+                    <!-- Steam Profile Link -->
+                    <a href="https://steamcommunity.com/id/StayWintyFresh/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-semibold flex items-center gap-2.5 transition">
+                        <i class="fa-brands fa-steam text-sky-400 text-lg"></i>
+                        <span>Steam: StayWintyFresh</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                    </a>
+
+                    <!-- Telegram Username (One-click Copy) -->
+                    <button onclick="copyText('@WintyFresh', 'Telegram handle copied: @WintyFresh')" class="px-5 py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 text-sm font-semibold flex items-center gap-2.5 transition">
+                        <i class="fa-brands fa-telegram text-sky-400 text-lg"></i>
+                        <span>Telegram: @WintyFresh</span>
+                        <i class="fa-regular fa-copy text-xs text-slate-400"></i>
+                    </button>
+
+                    <!-- Spotify Playlist Link -->
+                    <a href="https://open.spotify.com/playlist/21XzyJzhpqF6h52Krnui2F?si=62bc01bf626c40b0" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-sm font-semibold flex items-center gap-2.5 transition">
+                        <i class="fa-brands fa-spotify text-emerald-400 text-lg"></i>
+                        <span>Spotify Playlist</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-400/70"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 py-8 text-center text-xs text-slate-500">
+        <p>© 2026 WintyFresh~💜 (“Winty”) • <span class="text-slate-400">wintyfresh.xyz</span> • Character & Art Archive</p>
+    </footer>
+
+    <!-- =====================================================================
+         18+ CONTENT CONFIRMATION MODAL
+         ===================================================================== -->
+    <div id="ageGateModal" class="fixed inset-0 z-50 hidden bg-midnight-950/90 backdrop-blur-lg p-4 flex items-center justify-center">
+        <div class="glass-card border-rose-500/30 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-display text-2xl font-bold text-white">Show Questionable / NSFW Art?</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Turning off SFW Mode will reveal artworks tagged <span class="text-amber-300 font-semibold">Questionable</span> or <span class="text-rose-400 font-semibold">Not Safe For Work</span> from the WintyFresh~💜 archive. Please confirm you are 18+ to view.
+                </p>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button id="cancelAgeGateBtn" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition">
+                    Keep SFW Only
+                </button>
+                <button id="confirmAgeGateBtn" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">
+                    I am 18+ (Show All)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ARTWORK LIGHTBOX MODAL (WITH MULTI-IMAGE PREV / NEXT CONTROLS)
+         ===================================================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-midnight-950/90 backdrop-blur-lg p-4 sm:p-8 flex items-center justify-center">
+        <div class="relative max-w-4xl w-full glass-card rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+            <!-- Close Button -->
+            <button id="closeLightboxBtn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-midnight-950/85 hover:bg-rose-500 text-white flex items-center justify-center border border-white/15 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3">
+                <!-- Image Preview Area -->
+                <div id="lightboxMediaWrapper" class="relative lg:col-span-2 bg-midnight-950 flex items-center justify-center min-h-[300px] max-h-[75vh] p-4">
+                    <img id="lightboxImg" src="" alt="Artwork Preview" class="max-h-[70vh] w-auto object-contain rounded-xl">
+
+                    <!-- Multi-Image Controls (Shown automatically when an entry has multiple images) -->
+                    <button id="lightboxPrevBtn" onclick="stepLightboxImage(-1)" title="Previous Photo" class="hidden absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-midnight-950/85 hover:bg-haze-cyan hover:text-midnight-950 text-white border border-white/15 flex items-center justify-center shadow-lg transition">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button id="lightboxNextBtn" onclick="stepLightboxImage(1)" title="Next Photo" class="hidden absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-midnight-950/85 hover:bg-haze-cyan hover:text-midnight-950 text-white border border-white/15 flex items-center justify-center shadow-lg transition">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <div id="lightboxCounter" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-midnight-950/90 border border-haze-cyan/40 text-xs font-mono font-semibold text-haze-cyan shadow-lg">
+                        1 / 2
+                    </div>
+                </div>
+                <!-- Artwork Info Sidebar -->
+                <div class="p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span id="lightboxRatingBadge" class="px-3 py-1 rounded-full text-xs font-semibold">Safe For Work</span>
+                            <span id="lightboxCatBadge" class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-medium">Category</span>
+                        </div>
+                        <h3 id="lightboxTitle" class="font-display text-2xl font-bold text-white">Artwork Title</h3>
+                        <p id="lightboxArtist" class="text-sm text-haze-cyan font-semibold">Artist Credit</p>
+                        <p id="lightboxDesc" class="text-sm text-slate-300 leading-relaxed pt-2">Description</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 space-y-2.5">
+                        <p id="lightboxFileHint" class="text-[11px] font-mono text-slate-400">Path: images/...</p>
+                        <a href="https://discord.gg/u7h5uXXh85" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#5865F2]/30 hover:bg-[#5865F2]/50 border border-[#5865F2]/50 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-discord text-indigo-300"></i>
+                            <span>Join Winty's Discord Server</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: EXACT PALETTE, GALLERY DATA, SVG FALLBACKS & INTERACTIVITY
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. EXACT WINTYFRESH~💜 ("WINTY") COLOR PALETTE
+           ------------------------------------------------------------------- */
+        const paletteColors = [
+            {
+                name: "Slate Charcoal Grey",
+                hex: "#5C6268",
+                part: "Primary Coat / Body Fur",
+                textLight: true
+            },
+            {
+                name: "Frost Cream",
+                hex: "#E2D9C8",
+                part: "Muzzle, Throat, Antlers & Back Spots",
+                textLight: false
+            },
+            {
+                name: "Electric Royal Blue",
+                hex: "#1347A8",
+                part: "Mohawk, Dorsal Stripe, Ear Fluff & Tail Tip",
+                textLight: true
+            },
+            {
+                name: "Glacial Cyan",
+                hex: "#19B5D8",
+                part: "Bright Eyes",
+                textLight: false
+            },
+            {
+                name: "Obsidian Black",
+                hex: "#141619",
+                part: "Nose, Muzzle Bridge Markings & Hooves",
+                textLight: true
+            },
+            {
+                name: "Warm Blush Pink",
+                hex: "#E5A9A9",
+                part: "Inner Ears",
+                textLight: false
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+           2. ARTWORK GALLERY ITEMS (All 26 Artworks from Winty's Archive)
+           ------------------------------------------------------------------- */
+        const artGalleryItems = [
+            {
+                id: "winter-head",
+                title: "Winter Head (Icon)",
+                artist: "Artist: Faunbutt",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/icon.jpg",
+                svgType: "avatar",
+                description: "Primary smiling headshot icon of Winty with cream antlers and blue hair tuft."
+            },
+            {
+                id: "refsheet",
+                title: "Winters Haze Ref Sheet",
+                artist: "Artist: Konicoon",
+                category: "ref-stickers",
+                categoryLabel: "Ref & Stickers",
+                rating: "questionable",
+                imageUrl: "images/refsheet.jpg",
+                svgType: "refsheet",
+                description: "Official front & back character reference sheet detailing Winty's slate charcoal grey coat, royal blue dorsal stripe, cream antlers, and white fawn spots."
+            },
+            {
+                id: "stickers",
+                title: "Telegram Sticker Pack #1",
+                artist: "Artist: GlowingLeem",
+                category: "ref-stickers",
+                categoryLabel: "Ref & Stickers",
+                rating: "sfw",
+                imageUrl: "images/stickers.jpg",
+                svgType: "stickers",
+                description: "Custom multi-expression Telegram sticker pack featuring Winty with his signature blue mohawk, antlers, and playful expressions."
+            },
+            {
+                id: "stripper-fresh",
+                title: "Stripper Fresh~",
+                artist: "Artist: Zoony1991",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "questionable",
+                imageUrl: "images/stripper-fresh.jpg",
+                svgType: "scene",
+                description: "Full-body pinup illustration of WintyFresh~💜."
+            },
+            {
+                id: "winty-vore",
+                title: "Winty Vore",
+                artist: "Unknown Artist",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "nsfw",
+                imageUrl: "images/winty-vore-1.jpg",
+                images: [
+                    "images/winty-vore-1.jpg",
+                    "images/winty-vore-2.jpg"
+                ],
+                svgType: "scene",
+                description: "NSFW artwork set (2 photos) from the WintyFresh~💜 archive."
+            },
+            {
+                id: "female-winty",
+                title: "Female Winty",
+                artist: "Unknown Artist",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "nsfw",
+                imageUrl: "images/female-winty.jpg",
+                svgType: "scene",
+                description: "Genderbend / female version artwork of Winty."
+            },
+            {
+                id: "winty-ball-gagged",
+                title: "Winty Ball Gagged",
+                artist: "Artist: SamuelWolfo",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "nsfw",
+                imageUrl: "images/winty-ball-gagged.jpg",
+                svgType: "chill",
+                description: "NSFW bust artwork illustrated by SamuelWolfo."
+            },
+            {
+                id: "winter-butt",
+                title: "Winter Butt xP",
+                artist: "Artist: WeirFoxcoon",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "nsfw",
+                imageUrl: "images/winter-butt.jpg",
+                svgType: "backspots",
+                description: "NSFW pinup artwork illustrated by WeirFoxcoon."
+            },
+            {
+                id: "pixel-butt",
+                title: "Pixel Butt~ <3",
+                artist: "Uncredited Artist",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "nsfw",
+                imageUrl: "images/pixel-butt.jpg",
+                svgType: "backspots",
+                description: "NSFW pixel art piece from the WintyFresh~💜 archive."
+            },
+            {
+                id: "whisky-x-winters",
+                title: "Whisky x Winters",
+                artist: "Artist: ToutouTheWyvern",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "nsfw",
+                imageUrl: "images/whisky-x-winters.jpg",
+                svgType: "scene",
+                description: "NSFW couple artwork featuring Whisky and Winters."
+            },
+            {
+                id: "winters-lewd-haze",
+                title: "Winter's Lewd Haze",
+                artist: "Artist: hocolate_Milk",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "nsfw",
+                imageUrl: "images/winters-lewd-haze.jpg",
+                svgType: "scene",
+                description: "NSFW illustration by hocolate_Milk."
+            },
+            {
+                id: "winty-x-liablydispleased",
+                title: "Winty x LiablyDispleased",
+                artist: "Unknown Artist",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/winty-x-liablydispleased.jpg",
+                svgType: "scene",
+                description: "Twilight winter walk across a snowy wooden bridge under a crescent moon and starry night sky."
+            },
+            {
+                id: "feel-the-winter",
+                title: "Feel The Winter",
+                artist: "Artist: Alphy",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/feel-the-winter.jpg",
+                svgType: "scene",
+                description: "SFW artwork illustrated by Alphy."
+            },
+            {
+                id: "winters-haze-chub-portrait",
+                title: "Winters Haze (CHUB) Face Portrait",
+                artist: "Artist: QueerCorgi",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/winters-haze-chub-portrait.jpg",
+                svgType: "avatar",
+                description: "Smiling chub-style face portrait of Winty against a checkered backdrop."
+            },
+            {
+                id: "smokin-boi",
+                title: "Smokin Boi",
+                artist: "Artist: GlowingLeem",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "questionable",
+                imageUrl: "images/smokin-boi.jpg",
+                svgType: "chill",
+                description: "Smirking headshot bust showcasing Winty's branched cream antlers and cyan eyes."
+            },
+            {
+                id: "fresh-among-us",
+                title: "Fresh~ Among Us",
+                artist: "Artist: polosatik_meow",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/fresh-among-us.jpg",
+                svgType: "crewmate",
+                description: "Custom Among Us crossover featuring Winty's antlers, royal blue hair tuft, and cyan visor."
+            },
+            {
+                id: "winters-x-whisky",
+                title: "Winters x Whisky",
+                artist: "Artist: ToutouTheWyvern",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/winters-x-whisky.jpg",
+                svgType: "scene",
+                description: "SFW couple illustration of Winters and Whisky by ToutouTheWyvern."
+            },
+            {
+                id: "winters-haze-face-portrait-1",
+                title: "Winter's Haze Face Portrait #1",
+                artist: "Artist: hocolate_Milk",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/winters-haze-face-portrait-1.jpg",
+                svgType: "avatar",
+                description: "SFW face portrait illustrated by hocolate_Milk."
+            },
+            {
+                id: "winty-sit-uwu",
+                title: "Winty Sit uwu",
+                artist: "Uncredited Artist",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/winty-sit-uwu.jpg",
+                svgType: "scene",
+                description: "Cute sitting full-body illustration of Winty."
+            },
+            {
+                id: "winters-x-luna",
+                title: "Winters x Luna <3~",
+                artist: "Artist: hocolate_Milk",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/winters-x-luna.jpg",
+                svgType: "scene",
+                description: "SFW duo piece featuring Winters and Luna by hocolate_Milk."
+            },
+            {
+                id: "winters-haze-body-shot",
+                title: "Winters Haze Body Shot",
+                artist: "Artist: Crimations",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/winters-haze-body-shot.jpg",
+                svgType: "scene",
+                description: "Full-body character illustration by Crimations."
+            },
+            {
+                id: "winters-haze-avatar-icon",
+                title: "Winters Haze Avatar Icon",
+                artist: "Artist: Vexial Nastuf",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/winters-haze-avatar-icon.jpg",
+                svgType: "avatar",
+                description: "Custom avatar icon illustrated by Vexial Nastuf."
+            },
+            {
+                id: "confused-haze",
+                title: "Confused Haze",
+                artist: "Artist: Sirpopalot",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/confused-haze.jpg",
+                svgType: "confused",
+                description: "Cute sticker-style headshot with a '?' speech bubble, bright cyan eyes, and cream-tipped ears."
+            },
+            {
+                id: "pixel-haze",
+                title: "Pixel Haze",
+                artist: "Artist: Crimations",
+                category: "icons",
+                categoryLabel: "Icons & Headshots",
+                rating: "sfw",
+                imageUrl: "images/pixel-haze.jpg",
+                svgType: "avatar",
+                description: "Pixel art portrait of Winty by Crimations."
+            },
+            {
+                id: "winters-haze-old-ref-sheet",
+                title: "Winters Haze (OLD) Ref Sheet",
+                artist: "Artist: Lir",
+                category: "ref-stickers",
+                categoryLabel: "Ref & Stickers",
+                rating: "sfw",
+                imageUrl: "images/winters-haze-old-ref-sheet.jpg",
+                svgType: "backspots",
+                description: "Classic reference sheet artwork by Lir showing Winty's royal blue dorsal mane, fawn spots, and color swatches."
+            },
+            {
+                id: "winters-haze-pencil-sketch",
+                title: "Winters Haze Pencil Sketch",
+                artist: "Artist: VIB113",
+                category: "scenes",
+                categoryLabel: "Full Scenes",
+                rating: "sfw",
+                imageUrl: "images/winters-haze-pencil-sketch.jpg",
+                svgType: "scene",
+                description: "Traditional pencil sketch of Winty by VIB113."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+           3. ENCRYPTED DOWNLOADS VAULT CONFIGURATION & FILES
+           ------------------------------------------------------------------- */
+        const VAULT_ACCESS_KEY = "EbvRtLzt#l0KF9W2T7@YOx&IGueIRH0QhR#5hEn%bY#ooemSUW4ln6PtEejkg*H8";
+
+        const downloadableFiles = [
+            {
+                title: "Leonida Leak.zip (CYBERLEEK FILES)",
+                description: "200 GB compressed archive hosted on Google Drive.",
+                filePath: "https://drive.usercontent.google.com/download?id=1jMnLRRl9qmUINSxCguAWXsQUAyjQqYTB&export=download&confirm=t",
+                fileName: "Leonida Leak.zip",
+                fileType: "Google Drive • 200 GB",
+                icon: "fa-brands fa-google-drive",
+                external: true
+            },
+            {
+                title: "Lossless Scaling.zip",
+                description: "Compressed Lossless Scaling utility package.",
+                filePath: "downloads/Lossless Scaling.zip",
+                fileName: "Lossless Scaling.zip",
+                fileType: "ZIP Archive",
+                icon: "fa-solid fa-file-zipper",
+                external: false
+            },
+            {
+                title: "VMWare Workstation FULL.exe",
+                description: "Full installer executable for VMware Workstation.",
+                filePath: "downloads/VMWare Workstation FULL.exe",
+                fileName: "VMWare Workstation FULL.exe",
+                fileType: "EXE Installer",
+                icon: "fa-solid fa-compact-disc",
+                external: false
+            }
+        ];
+
+        let currentCategory = 'all';
+        let sfwOnlyMode = true;
+
+        /* -------------------------------------------------------------------
+           4. CUSTOM INLINE SVG FALLBACK GENERATOR
+           ------------------------------------------------------------------- */
+        function createWintySvgDataUri(type = 'avatar') {
+            const configs = {
+                avatar: { bg1: '#1347A8', bg2: '#19B5D8', badge: 'WINTYFRESH~💜 ICON' },
+                refsheet: { bg1: '#0f172a', bg2: '#1347A8', badge: 'REF SHEET • KONICOON' },
+                stickers: { bg1: '#121b29', bg2: '#19B5D8', badge: 'STICKERS • GLOWINGLEEM' },
+                confused: { bg1: '#1e3a8a', bg2: '#38bdf8', badge: 'CONFUSED HAZE • SIRPOPALOT' },
+                scene: { bg1: '#1e1b4b', bg2: '#1347A8', badge: 'WINTYFRESH~💜 SCENE' },
+                crewmate: { bg1: '#090d16', bg2: '#19B5D8', badge: 'AMONG US • POLOSATIK_MEOW' },
+                chill: { bg1: '#1f3a3d', bg2: '#5C6268', badge: 'WINTYFRESH~💜 HEADSHOT' },
+                backspots: { bg1: '#27201c', bg2: '#1347A8', badge: 'DORSAL MANE & FAWN SPOTS' }
+            };
+            const cfg = configs[type] || configs.avatar;
+
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${cfg.bg1}"/>
+                        <stop offset="100%" stop-color="${cfg.bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="320" fill="url(#bg)"/>
+                <circle cx="55" cy="50" r="3" fill="#E2D9C8" opacity="0.5"/>
+                <circle cx="340" cy="70" r="4" fill="#19B5D8" opacity="0.6"/>
+                <circle cx="310" cy="240" r="2.5" fill="#E2D9C8" opacity="0.4"/>
+                <circle cx="80" cy="220" r="3.5" fill="#19B5D8" opacity="0.4"/>
+
+                <g transform="translate(200, 165)">
+                    <path d="M-32,-48 C-52,-85 -75,-95 -68,-125 M-54,-82 C-42,-98 -35,-105 -38,-120 M-63,-102 C-78,-108 -86,-102 -88,-115" stroke="#E2D9C8" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <path d="M32,-48 C52,-85 75,-95 68,-125 M54,-82 C42,-98 35,-105 38,-120 M63,-102 C78,-108 86,-102 88,-115" stroke="#E2D9C8" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+                    <ellipse cx="-62" cy="-32" rx="26" ry="13" transform="rotate(-28 -62 -32)" fill="#5C6268"/>
+                    <ellipse cx="-62" cy="-32" rx="16" ry="7" transform="rotate(-28 -62 -32)" fill="#E5A9A9"/>
+                    <ellipse cx="62" cy="-32" rx="26" ry="13" transform="rotate(28 62 -32)" fill="#5C6268"/>
+                    <ellipse cx="62" cy="-32" rx="16" ry="7" transform="rotate(28 62 -32)" fill="#E5A9A9"/>
+
+                    <path d="M-38,25 L-46,95 L46,95 L38,25 Z" fill="#5C6268"/>
+                    <path d="M-20,32 L-24,95 L24,95 L20,32 Z" fill="#E2D9C8"/>
+
+                    <ellipse cx="0" cy="-10" rx="48" ry="44" fill="#5C6268"/>
+
+                    <path d="M-26,-45 C-28,-78 -5,-88 4,-74 C12,-88 30,-75 24,-45 C14,-38 -14,-38 -26,-45 Z" fill="#1347A8"/>
+                    <path d="M-12,-48 C-10,-72 8,-76 14,-56" stroke="#19B5D8" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+                    <circle cx="-20" cy="-12" r="9" fill="#ffffff"/>
+                    <circle cx="-19" cy="-12" r="6" fill="#19B5D8"/>
+                    <circle cx="-19" cy="-12" r="3" fill="#141619"/>
+                    <circle cx="-21" cy="-14" r="1.8" fill="#ffffff"/>
+
+                    <circle cx="20" cy="-12" r="9" fill="#ffffff"/>
+                    <circle cx="19" cy="-12" r="6" fill="#19B5D8"/>
+                    <circle cx="19" cy="-12" r="3" fill="#141619"/>
+                    <circle cx="17" cy="-14" r="1.8" fill="#ffffff"/>
+
+                    <ellipse cx="0" cy="14" rx="28" ry="20" fill="#E2D9C8"/>
+
+                    <path d="M-12,3 Q0,-3 12,3 L8,13 Q0,17 -8,13 Z" fill="#141619"/>
+                    <path d="M0,14 L0,21 M-9,20 Q0,26 9,20" stroke="#141619" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </g>
+
+                <rect x="70" y="274" width="260" height="26" rx="13" fill="#0B111A" fill-opacity="0.82" stroke="#19B5D8" stroke-opacity="0.4"/>
+                <text x="200" y="291" font-family="sans-serif" font-size="11" font-weight="bold" fill="#E2D9C8" text-anchor="middle" letter-spacing="1">${cfg.badge}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function renderFallbackAvatar(imgEl) {
+            imgEl.onerror = null;
+            imgEl.src = createWintySvgDataUri('avatar');
+        }
+
+        function renderSvgCardFallback(imgEl, type) {
+            imgEl.onerror = null;
+            imgEl.src = createWintySvgDataUri(type);
+        }
+
+        /* -------------------------------------------------------------------
+           5. TOAST & CLIPBOARD HELPERS
+           ------------------------------------------------------------------- */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-active');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function copyText(text, customMessage) {
+            const temp = document.createElement('input');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(customMessage || `Copied ${text}!`);
+        }
+
+        /* -------------------------------------------------------------------
+           6. RENDER INTERACTIVE COLOR PALETTE SWATCHES
+           ------------------------------------------------------------------- */
+        function renderPalette() {
+            const grid = document.getElementById('paletteGrid');
+            grid.innerHTML = paletteColors.map(swatch => `
+                <button onclick="copyText('${swatch.hex}', 'Copied ${swatch.name}: ${swatch.hex}')"
+                        class="glass-card glass-card-hover rounded-2xl p-4 text-left group flex items-center gap-4 focus:outline-none">
+                    <div class="w-20 h-20 rounded-2xl shrink-0 border border-white/15 shadow-lg relative overflow-hidden flex items-center justify-center"
+                         style="background-color: ${swatch.hex};">
+                        <span class="opacity-0 group-hover:opacity-100 px-2 py-1 rounded-lg bg-midnight-950/85 text-white text-[10px] font-bold tracking-wider uppercase transition">
+                            Copy
+                        </span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-white text-base truncate group-hover:text-haze-cyan transition">
+                                ${swatch.name}
+                            </h3>
+                        </div>
+                        <p class="font-mono text-sm font-semibold text-haze-cyan mt-0.5">${swatch.hex}</p>
+                        <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-snug">${swatch.part}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        /* -------------------------------------------------------------------
+           7. RENDER FILTERABLE ART GALLERY & SFW / 18+ TOGGLE
+           ------------------------------------------------------------------- */
+        function getRatingBadgeHtml(rating) {
+            if (rating === 'sfw') {
+                return `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-semibold backdrop-blur-md">Safe For Work</span>`;
+            }
+            if (rating === 'questionable') {
+                return `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-semibold backdrop-blur-md">Questionable (18+)</span>`;
+            }
+            return `<span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[11px] font-semibold backdrop-blur-md">NSFW (18+)</span>`;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const filtered = artGalleryItems.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSafety = sfwOnlyMode ? item.rating === 'sfw' : true;
+                return matchesCategory && matchesSafety;
+            });
+
+            document.getElementById('galleryCountBadge').textContent =
+                `Showing ${filtered.length} ${sfwOnlyMode ? 'SFW' : 'total'} artwork${filtered.length === 1 ? '' : 's'}`;
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openLightboxById('${item.id}')"
+                     class="glass-card glass-card-hover rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative aspect-[4/3] bg-midnight-950 overflow-hidden">
+                        <img src="${item.imageUrl}"
+                             alt="${item.title}"
+                             onerror="renderSvgCardFallback(this, '${item.svgType}')"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            ${getRatingBadgeHtml(item.rating)}
+                            ${item.images && item.images.length > 1 ? `<span class="px-2.5 py-1 rounded-full bg-midnight-950/85 border border-haze-cyan/40 text-haze-cyan text-[11px] font-semibold backdrop-blur-md"><i class="fa-regular fa-images mr-1"></i>${item.images.length} Photos</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-display font-bold text-white text-lg group-hover:text-haze-cyan transition truncate">${item.title}</h3>
+                            </div>
+                            <p class="text-xs text-haze-cyan font-semibold mt-0.5">${item.artist}</p>
+                            <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">${item.description}</p>
+                        </div>
+                        <div class="pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">
+                            <span>${item.categoryLabel}</span>
+                            <span class="text-haze-cream group-hover:text-haze-cyan font-medium transition">${item.images && item.images.length > 1 ? `View All (${item.images.length}) →` : 'View Art →'}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Category Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-haze-cyan', 'text-midnight-950', 'font-bold');
+                    b.classList.add('text-slate-300', 'font-medium');
+                });
+                btn.classList.remove('text-slate-300', 'font-medium');
+                btn.classList.add('bg-haze-cyan', 'text-midnight-950', 'font-bold');
+                currentCategory = btn.dataset.filter;
+                renderGallery();
+            });
+        });
+
+        // SFW / 18+ Safety Toggle Logic
+        const sfwToggleBtn = document.getElementById('sfwToggleBtn');
+        const ageGateModal = document.getElementById('ageGateModal');
+
+        function updateSfwToggleUI() {
+            const label = document.getElementById('sfwToggleLabel');
+            const icon = document.getElementById('sfwToggleIcon');
+            if (sfwOnlyMode) {
+                sfwToggleBtn.className = "px-4 py-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-2 transition";
+                icon.className = "fa-solid fa-shield-halved";
+                label.textContent = "SFW Only: ON";
+            } else {
+                sfwToggleBtn.className = "px-4 py-2 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold flex items-center gap-2 transition";
+                icon.className = "fa-solid fa-eye";
+                label.textContent = "18+ Mode: ON";
+            }
+        }
+
+        sfwToggleBtn.addEventListener('click', () => {
+            if (sfwOnlyMode) {
+                ageGateModal.classList.remove('hidden');
+            } else {
+                sfwOnlyMode = true;
+                updateSfwToggleUI();
+                renderGallery();
+                showToast("SFW Mode enabled — sensitive art hidden.");
+            }
+        });
+
+        document.getElementById('cancelAgeGateBtn').addEventListener('click', () => {
+            ageGateModal.classList.add('hidden');
+        });
+
+        document.getElementById('confirmAgeGateBtn').addEventListener('click', () => {
+            sfwOnlyMode = false;
+            ageGateModal.classList.add('hidden');
+            updateSfwToggleUI();
+            renderGallery();
+            showToast("18+ Archive Mode unlocked.");
+        });
+
+        /* -------------------------------------------------------------------
+           8. ENCRYPTED DOWNLOADS VAULT LOGIC
+           ------------------------------------------------------------------- */
+        function renderDownloads() {
+            const grid = document.getElementById('downloadsGrid');
+            if (!downloadableFiles.length) {
+                grid.className = "block";
+                grid.innerHTML = `
+                    <div class="glass-card rounded-2xl p-8 text-center space-y-2 border-white/10">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 text-slate-400 flex items-center justify-center text-xl mx-auto">
+                            <i class="fa-regular fa-folder-open"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-white text-base">No Downloads Available Yet</h4>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">
+                            The vault is currently empty. Add files to your <code class="text-haze-cyan font-mono">downloads/</code> folder and list them in <code class="text-haze-cyan font-mono">downloadableFiles</code> whenever you're ready!
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+            grid.innerHTML = downloadableFiles.map(file => `
+                <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-haze-royal/25 border border-haze-cyan/30 text-haze-cyan flex items-center justify-center text-lg">
+                                <i class="${file.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px] font-mono">
+                                ${file.fileType}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-white text-base">${file.title}</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">${file.description}</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono text-slate-500 truncate">${file.external ? 'Google Drive Direct' : file.filePath}</span>
+                        <a href="${file.filePath}" ${file.external ? 'target="_blank" rel="noopener noreferrer"' : `download="${file.fileName}"`}
+                           onclick="showToast('${file.external ? 'Starting Google Drive download...' : 'Starting download: ' + file.fileName}')"
+                           class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-haze-royal to-haze-cyan hover:brightness-110 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                            <i class="fa-solid ${file.external ? 'fa-cloud-arrow-down' : 'fa-download'}"></i>
+                            <span>Download</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const unlockForm = document.getElementById('unlockDownloadsForm');
+        const keyInput = document.getElementById('encryptionKeyInput');
+        const errorMsg = document.getElementById('unlockErrorMsg');
+        const lockedCard = document.getElementById('downloadsLockedCard');
+        const unlockedVault = document.getElementById('downloadsUnlockedVault');
+
+        unlockForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (keyInput.value.trim() === VAULT_ACCESS_KEY) {
+                errorMsg.classList.add('hidden');
+                keyInput.classList.remove('border-rose-500');
+                lockedCard.classList.add('hidden');
+                unlockedVault.classList.remove('hidden');
+                renderDownloads();
+                showToast("Encryption key verified! Downloads unlocked.");
+            } else {
+                errorMsg.classList.remove('hidden');
+                keyInput.classList.add('border-rose-500');
+                showToast("Invalid encryption key.");
+            }
+        });
+
+        document.getElementById('toggleKeyVisibilityBtn').addEventListener('click', () => {
+            const eyeIcon = document.getElementById('keyEyeIcon');
+            if (keyInput.type === 'password') {
+                keyInput.type = 'text';
+                eyeIcon.className = 'fa-regular fa-eye-slash';
+            } else {
+                keyInput.type = 'password';
+                eyeIcon.className = 'fa-regular fa-eye';
+            }
+        });
+
+        document.getElementById('lockVaultBtn').addEventListener('click', () => {
+            keyInput.value = '';
+            keyInput.type = 'password';
+            document.getElementById('keyEyeIcon').className = 'fa-regular fa-eye';
+            unlockedVault.classList.add('hidden');
+            lockedCard.classList.remove('hidden');
+            showToast("Downloads vault locked.");
+        });
+
+        /* -------------------------------------------------------------------
+           9. LIGHTBOX MODAL CONTROLS (SUPPORTS SINGLE & MULTI-PHOTO SETS)
+           ------------------------------------------------------------------- */
+        let activeLightboxItem = null;
+        let activeLightboxIndex = 0;
+
+        function updateLightboxMedia() {
+            if (!activeLightboxItem) return;
+            const list = activeLightboxItem.images && activeLightboxItem.images.length
+                ? activeLightboxItem.images
+                : [activeLightboxItem.imageUrl];
+
+            const currentSrc = list[activeLightboxIndex];
+            const imgEl = document.getElementById('lightboxImg');
+            imgEl.onerror = function() {
+                renderSvgCardFallback(imgEl, activeLightboxItem.svgType);
+            };
+            imgEl.src = currentSrc;
+            document.getElementById('lightboxFileHint').textContent = `Slot: ${currentSrc}`;
+
+            const prevBtn = document.getElementById('lightboxPrevBtn');
+            const nextBtn = document.getElementById('lightboxNextBtn');
+            const counter = document.getElementById('lightboxCounter');
+
+            if (list.length > 1) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.textContent = `${activeLightboxIndex + 1} / ${list.length}`;
+            } else {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+        }
+
+        function stepLightboxImage(delta) {
+            if (!activeLightboxItem) return;
+            const list = activeLightboxItem.images && activeLightboxItem.images.length
+                ? activeLightboxItem.images
+                : [activeLightboxItem.imageUrl];
+            activeLightboxIndex = (activeLightboxIndex + delta + list.length) % list.length;
+            updateLightboxMedia();
+        }
+
+        function openLightboxById(id) {
+            const item = artGalleryItems.find(art => art.id === id);
+            if (!item) return;
+
+            activeLightboxItem = item;
+            activeLightboxIndex = 0;
+
+            const ratingBadge = document.getElementById('lightboxRatingBadge');
+            if (item.rating === 'sfw') {
+                ratingBadge.className = "px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold";
+                ratingBadge.textContent = "Safe For Work";
+            } else if (item.rating === 'questionable') {
+                ratingBadge.className = "px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold";
+                ratingBadge.textContent = "Questionable (18+)";
+            } else {
+                ratingBadge.className = "px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-semibold";
+                ratingBadge.textContent = "NSFW (18+)";
+            }
+
+            document.getElementById('lightboxCatBadge').textContent = item.categoryLabel;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxArtist').textContent = item.artist;
+            document.getElementById('lightboxDesc').textContent = item.description;
+
+            updateLightboxMedia();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            activeLightboxItem = null;
+        }
+
+        document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lightboxModal') {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard Left/Right/Esc support when Lightbox is open
+        document.addEventListener('keydown', (e) => {
+            if (!activeLightboxItem) return;
+            if (e.key === 'ArrowRight') stepLightboxImage(1);
+            if (e.key === 'ArrowLeft') stepLightboxImage(-1);
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* -------------------------------------------------------------------
+           10. BACKGROUND MUSIC PLAYER (JUSTICE - STARTING FROM ZERO AT 65% VOLUME)
+           ------------------------------------------------------------------- */
+        const bgAudio = document.getElementById('bgMusicAudio');
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const musicBtnIcon = document.getElementById('musicBtnIcon');
+        const musicBtnText = document.getElementById('musicBtnText');
+
+        bgAudio.volume = 0.65;
+        let userMutedMusic = false;
+
+        function updateMusicButtonUI(isPlaying) {
+            if (isPlaying) {
+                toggleMusicBtn.className = "px-3 py-2 rounded-xl bg-haze-cyan/15 hover:bg-haze-cyan/25 border border-haze-cyan/35 text-haze-cyan text-xs font-medium flex items-center gap-1.5 transition";
+                musicBtnIcon.className = "fa-solid fa-volume-high";
+                musicBtnText.textContent = "Music: On";
+            } else {
+                toggleMusicBtn.className = "px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 text-xs font-medium flex items-center gap-1.5 transition";
+                musicBtnIcon.className = "fa-solid fa-volume-xmark";
+                musicBtnText.textContent = "Music: Off";
+            }
+        }
+
+        function attemptAutoplayMusic() {
+            if (userMutedMusic) return;
+            bgAudio.volume = 0.65;
+            const playPromise = bgAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateMusicButtonUI(true);
+                    removeInteractionUnlockListeners();
+                }).catch(() => {
+                    // Browser blocked autoplay until first user interaction
+                    updateMusicButtonUI(false);
+                });
+            }
+        }
+
+        function unlockAudioOnInteraction() {
+            if (!userMutedMusic && bgAudio.paused) {
+                attemptAutoplayMusic();
+            }
+        }
+
+        function removeInteractionUnlockListeners() {
+            ['click', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+                document.removeEventListener(evt, unlockAudioOnInteraction);
+            });
+        }
+
+        ['click', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, unlockAudioOnInteraction, { passive: true });
+        });
+
+        toggleMusicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!bgAudio.paused) {
+                userMutedMusic = true;
+                bgAudio.pause();
+                updateMusicButtonUI(false);
+                showToast("Music paused.");
+            } else {
+                userMutedMusic = false;
+                bgAudio.volume = 0.65;
+                bgAudio.play().then(() => {
+                    updateMusicButtonUI(true);
+                    showToast("Playing: Justice - Starting From Zero (feat. Michael McDonald) (65%)");
+                }).catch(() => {
+                    showToast("Could not load music/Justice - Starting From Zero (feat. Michael McDonald).mp3");
+                });
+            }
+        });
+
+        /* -------------------------------------------------------------------
+           11. ANIMATED FALLING SNOW CANVAS BACKGROUND
+           ------------------------------------------------------------------- */
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let snowflakes = [];
+        let snowActive = true;
+
+        function resizeSnowCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(75, Math.floor(window.innerWidth / 18));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.5 + 0.8,
+                    vy: Math.random() * 0.65 + 0.25,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    alpha: Math.random() * 0.55 + 0.15,
+                    cyanTint: Math.random() > 0.72
+                });
+            }
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (snowActive) {
+                snowflakes.forEach(flake => {
+                    flake.y += flake.vy;
+                    flake.x += flake.vx;
+
+                    if (flake.y > canvas.height) {
+                        flake.y = -6;
+                        flake.x = Math.random() * canvas.width;
+                    }
+                    if (flake.x > canvas.width) flake.x = 0;
+                    if (flake.x < 0) flake.x = canvas.width;
+
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+                    ctx.fillStyle = flake.cyanTint
+                        ? `rgba(25, 181, 216, ${flake.alpha})`
+                        : `rgba(226, 217, 200, ${flake.alpha})`;
+                    ctx.fill();
+                });
+            }
+            requestAnimationFrame(animateSnow);
+        }
+
+        document.getElementById('toggleSnowBtn').addEventListener('click', () => {
+            snowActive = !snowActive;
+            document.getElementById('snowBtnText').textContent = snowActive ? 'Snow: On' : 'Snow: Off';
+        });
+
+        window.addEventListener('resize', () => {
+            resizeSnowCanvas();
+            createSnowflakes();
+        });
+
+        window.onload = function() {
+            renderPalette();
+            renderGallery();
+            resizeSnowCanvas();
+            createSnowflakes();
+            animateSnow();
+            attemptAutoplayMusic();
+        };
+    </script>
+</body>
+</html>
