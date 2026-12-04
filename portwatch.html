@@ -91,8 +91,8 @@
          TOP NAVIGATION BAR
          ===================================================================== -->
     <header class="sticky top-0 z-40 border-b border-white/10 bg-midnight-950/80 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 group">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 group shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-haze-royal to-haze-cyan p-[1px] shadow-md shadow-haze-royal/30 group-hover:scale-105 transition">
                     <div class="w-full h-full rounded-[11px] bg-midnight-900 flex items-center justify-center text-haze-cream">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -104,13 +104,13 @@
                         </svg>
                     </div>
                 </div>
-                <div class="leading-tight">
+                <div class="leading-tight whitespace-nowrap">
                     <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block">WintyFresh~💜</span>
                     <span class="text-[11px] font-medium text-haze-cyan tracking-wider uppercase block">GTA VI PC Port Tracker</span>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300 whitespace-nowrap">
                 <a href="index.html" class="hover:text-haze-cyan transition flex items-center gap-1.5">
                     <i class="fa-solid fa-arrow-left text-xs"></i>
                     <span>Back to Main Site</span>
@@ -123,7 +123,11 @@
                 </a>
             </nav>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <button id="toggleSnowBtn" onclick="toggleSnow()" title="Toggle Snow" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-haze-cyan text-xs font-medium flex items-center gap-1.5 transition">
+                    <i class="fa-regular fa-snowflake"></i>
+                    <span id="snowLabel" class="hidden sm:inline">Snow: On</span>
+                </button>
                 <button id="refreshBtn" onclick="fetchPortWatchData(true)" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-haze-cyan text-xs font-semibold flex items-center gap-2 transition">
                     <i id="refreshIcon" class="fa-solid fa-rotate"></i>
                     <span class="hidden sm:inline">Refresh Feed</span>
@@ -262,7 +266,7 @@
          JAVASCRIPT: PORTWATCH VI DATA ENGINE & SCORING LOGIC
          ===================================================================== -->
     <script>
-        // Cache-busted local tracker.json first, then remote feeds, then FALLBACK_SNAPSHOT
+        // Cache-busted local ./data/tracker.json first, then remote feeds, then FALLBACK_SNAPSHOT
         const DATA_SOURCES = [
             () => `./data/tracker.json?t=${Date.now()}`,
             () => "https://portwatch-vi.xyz/data/tracker.json",
@@ -270,7 +274,6 @@
             () => "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://portwatch-vi.xyz/data/tracker.json")
         ];
 
-        // Fallback snapshot used only if no live or local tracker.json is reachable
         const FALLBACK_SNAPSHOT = {
             updatedAt: "2026-12-03T06:00:00Z",
             efforts: [
@@ -293,18 +296,24 @@
 
         let allEfforts = [];
 
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
         function extractEffortsList(parsed) {
             if (!parsed) return null;
             if (Array.isArray(parsed)) return parsed;
 
-            // Direct array under common top-level keys
             for (const key of ["efforts", "builds", "projects", "entries", "items", "leaderboard", "race", "data"]) {
                 if (Array.isArray(parsed[key]) && parsed[key].length > 0) {
                     return parsed[key];
                 }
             }
 
-            // Combined tracked + watchlist arrays if split at top level
             const combined = [];
             for (const key of ["tracked", "active", "ranked", "watchlist", "experimental", "candidates"]) {
                 if (Array.isArray(parsed[key])) {
@@ -318,9 +327,7 @@
                     });
                 }
             }
-            if (combined.length > 0) return combined;
-
-            return null;
+            return combined.length > 0 ? combined : null;
         }
 
         function computeEffortScore(effort) {
@@ -433,8 +440,7 @@
                 fps,
                 memory,
                 highlights,
-                blockers,
-                updatedAt: raw.updatedAt || raw.updated_at || raw.lastPush || null
+                blockers
             };
         }
 
@@ -455,7 +461,7 @@
                         const list = extractEffortsList(parsed);
                         if (list && list.length > 0) {
                             data = Array.isArray(parsed) ? { efforts: list } : { ...parsed, efforts: list };
-                            if (url.startsWith("./")) sourceUsed = "Local tracker.json";
+                            if (url.startsWith("./")) sourceUsed = "Local ./data/tracker.json";
                             else if (url.includes("allorigins")) sourceUsed = "Live via CORS Proxy";
                             else sourceUsed = "Live PortWatch VI Feed";
                             break;
@@ -478,7 +484,7 @@
             badge.className = isSnapshot
                 ? "px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-2"
                 : "px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-semibold flex items-center gap-2";
-            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${isSnapshot ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>${sourceUsed}`;
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${isSnapshot ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>${escapeHtml(sourceUsed)}`;
 
             const updatedStamp =
                 data.updatedAt ||
@@ -543,45 +549,42 @@
                             <div>
                                 <div class="flex items-center gap-2">
                                     <span class="px-2 py-0.5 rounded-md bg-haze-royal/30 border border-haze-cyan/30 text-haze-cyan font-mono text-xs font-bold">#${idx + 1}</span>
-                                    <h3 class="font-display text-xl font-bold text-white">${item.name}</h3>
+                                    <h3 class="font-display text-xl font-bold text-white">${escapeHtml(item.name)}</h3>
                                 </div>
-                                <p class="text-xs text-slate-400 mt-1">by <span class="text-haze-cream font-medium">${item.author}</span> • ${item.approach}</p>
+                                <p class="text-xs text-slate-400 mt-1">by <span class="text-haze-cream font-medium">${escapeHtml(item.author)}</span> • ${escapeHtml(item.approach)}</p>
                             </div>
                             <div class="text-right shrink-0">
                                 <span class="font-display text-2xl font-extrabold text-haze-cyan">${item.score.toFixed(1)}%</span>
-                                <span class="block text-[11px] font-semibold text-emerald-300">${item.milestoneLabel}</span>
+                                <span class="block text-[11px] font-semibold text-emerald-300">${escapeHtml(item.milestoneLabel)}</span>
                             </div>
                         </div>
 
-                        <!-- Progress Bar -->
                         <div class="w-full h-2.5 rounded-full bg-midnight-950 border border-white/10 overflow-hidden">
                             <div class="h-full rounded-full bg-gradient-to-r from-haze-royal to-haze-cyan" style="width: ${Math.min(100, item.score)}%"></div>
                         </div>
 
-                        <!-- Platform & Telemetry Pills -->
                         <div class="flex flex-wrap gap-1.5 pt-1">
-                            ${item.platforms.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px] font-medium">${p}</span>`).join('')}
-                            ${item.fps ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-mono">${item.fps}</span>` : ''}
-                            ${item.memory ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-mono">${item.memory}</span>` : ''}
+                            ${item.platforms.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px] font-medium">${escapeHtml(p)}</span>`).join('')}
+                            ${item.fps ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-mono">${escapeHtml(item.fps)}</span>` : ''}
+                            ${item.memory ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-mono">${escapeHtml(item.memory)}</span>` : ''}
                         </div>
 
-                        <!-- Highlights & Blockers -->
                         ${item.highlights.length ? `
                             <ul class="space-y-1 text-xs text-slate-300 pt-1">
-                                ${item.highlights.slice(0, 3).map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5 text-[10px]"></i><span>${h}</span></li>`).join('')}
+                                ${item.highlights.slice(0, 3).map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5 text-[10px]"></i><span>${escapeHtml(h)}</span></li>`).join('')}
                             </ul>
                         ` : ''}
 
                         ${item.blockers.length ? `
                             <ul class="space-y-1 text-xs text-amber-200/80">
-                                ${item.blockers.slice(0, 2).map(b => `<li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 text-[10px]"></i><span>${b}</span></li>`).join('')}
+                                ${item.blockers.slice(0, 2).map(b => `<li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 text-[10px]"></i><span>${escapeHtml(b)}</span></li>`).join('')}
                             </ul>
                         ` : ''}
                     </div>
 
                     <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                        <span class="text-slate-500 font-mono truncate max-w-[65%]">${item.repo.replace('https://', '')}</span>
-                        <a href="${item.repo}" target="_blank" rel="noopener noreferrer" class="text-haze-cyan hover:underline font-semibold flex items-center gap-1">
+                        <span class="text-slate-500 font-mono truncate max-w-[65%]">${escapeHtml(item.repo.replace(/^https?:\/\//, ''))}</span>
+                        <a href="${escapeHtml(item.repo)}" target="_blank" rel="noopener noreferrer" class="text-haze-cyan hover:underline font-semibold flex items-center gap-1">
                             <span>View Repo</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
@@ -594,15 +597,15 @@
                 <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
-                            <h3 class="font-display font-bold text-white text-base">${item.name}</h3>
+                            <h3 class="font-display font-bold text-white text-base">${escapeHtml(item.name)}</h3>
                             <span class="px-2.5 py-0.5 rounded-full bg-haze-cyan/15 border border-haze-cyan/30 text-haze-cyan font-mono text-xs font-bold">${item.score.toFixed(1)}%</span>
                         </div>
-                        <p class="text-xs text-slate-400">${item.author} • ${item.approach}</p>
-                        ${item.highlights.length ? `<p class="text-xs text-slate-300 leading-relaxed">${item.highlights[0]}</p>` : ''}
+                        <p class="text-xs text-slate-400">${escapeHtml(item.author)} • ${escapeHtml(item.approach)}</p>
+                        ${item.highlights.length ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.highlights[0])}</p>` : ''}
                     </div>
                     <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
-                        <span class="text-slate-400">${item.milestoneLabel}</span>
-                        <a href="${item.repo}" target="_blank" rel="noopener noreferrer" class="text-haze-cyan hover:underline font-semibold">Source →</a>
+                        <span class="text-slate-400">${escapeHtml(item.milestoneLabel)}</span>
+                        <a href="${escapeHtml(item.repo)}" target="_blank" rel="noopener noreferrer" class="text-haze-cyan hover:underline font-semibold">Source →</a>
                     </div>
                 </div>
             `).join('') : `<p class="text-sm text-slate-400 col-span-full">No watchlist items match your filter.</p>`;
@@ -618,6 +621,12 @@
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
         let snowflakes = [];
+        let snowEnabled = true;
+
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            document.getElementById('snowLabel').textContent = snowEnabled ? "Snow: On" : "Snow: Off";
+        }
 
         function resizeSnowCanvas() {
             canvas.width = window.innerWidth;
@@ -642,18 +651,20 @@
 
         function animateSnow() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            snowflakes.forEach(flake => {
-                flake.y += flake.vy;
-                flake.x += flake.vx;
-                if (flake.y > canvas.height) { flake.y = -6; flake.x = Math.random() * canvas.width; }
-                if (flake.x > canvas.width) flake.x = 0;
-                if (flake.x < 0) flake.x = canvas.width;
+            if (snowEnabled) {
+                snowflakes.forEach(flake => {
+                    flake.y += flake.vy;
+                    flake.x += flake.vx;
+                    if (flake.y > canvas.height) { flake.y = -6; flake.x = Math.random() * canvas.width; }
+                    if (flake.x > canvas.width) flake.x = 0;
+                    if (flake.x < 0) flake.x = canvas.width;
 
-                ctx.beginPath();
-                ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-                ctx.fillStyle = flake.cyanTint ? `rgba(25, 181, 216, ${flake.alpha})` : `rgba(226, 217, 200, ${flake.alpha})`;
-                ctx.fill();
-            });
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+                    ctx.fillStyle = flake.cyanTint ? `rgba(25, 181, 216, ${flake.alpha})` : `rgba(226, 217, 200, ${flake.alpha})`;
+                    ctx.fill();
+                });
+            }
             requestAnimationFrame(animateSnow);
         }
 
