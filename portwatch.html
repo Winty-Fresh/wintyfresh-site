@@ -262,15 +262,15 @@
          JAVASCRIPT: PORTWATCH VI DATA ENGINE & SCORING LOGIC
          ===================================================================== -->
     <script>
-        // Checks local ./data/tracker.json first, then remote feeds, then FALLBACK_SNAPSHOT
+        // Cache-busted local tracker.json first, then remote feeds, then FALLBACK_SNAPSHOT
         const DATA_SOURCES = [
-            "./data/tracker.json",
-            "https://portwatch-vi.xyz/data/tracker.json",
-            "https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json",
-            "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://portwatch-vi.xyz/data/tracker.json")
+            () => `./data/tracker.json?t=${Date.now()}`,
+            () => "https://portwatch-vi.xyz/data/tracker.json",
+            () => "https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json",
+            () => "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://portwatch-vi.xyz/data/tracker.json")
         ];
 
-        // Fallback snapshot used when no live or local tracker.json is reachable
+        // Fallback snapshot used only if no live or local tracker.json is reachable
         const FALLBACK_SNAPSHOT = {
             updatedAt: "2026-12-03T06:00:00Z",
             efforts: [
@@ -281,104 +281,62 @@
                     tier: "tracked",
                     approach: "Xbox Series Translation Layer",
                     platforms: ["Linux", "AMD"],
-                    scoreOverride: 77.3,
+                    scoreOverride: 77.7,
                     milestoneLabel: "Playable",
-                    fps: "19.7 fps (18.1–21.3)",
-                    memory: "12.5 GB VRAM • 17 GB RAM",
-                    highlights: ["Boots into open world on Linux/AMD", "Shader pipeline cache stabilized", "87% boot success across tested setups"],
-                    blockers: ["Frame pacing dips below 20 fps in dense areas", "0.42 crashes/hr"]
-                },
-                {
-                    name: "Darner",
-                    author: "TrustNo1",
-                    repo: "https://codefloe.com/TrustNo1/Darner",
-                    tier: "tracked",
-                    approach: "Static Recompilation + Shim",
-                    platforms: ["Windows", "NVIDIA", "AMD"],
-                    scoreOverride: 77.1,
-                    milestoneLabel: "Playable",
-                    fps: "19.4 fps (18.1–20.9)",
-                    memory: "12.8 GB VRAM • 23 GB RAM",
-                    highlights: ["75% graphical fidelity", "94% boot reliability on Windows", "Active multi-GPU shader fixes"],
-                    blockers: ["High system RAM footprint (23 GB)", "Occasional streaming stutters"]
-                },
-                {
-                    name: "ReVIctory",
-                    author: "ReTerryDavis",
-                    repo: "https://github.com/ReTerryDavis/ReVIctory",
-                    tier: "tracked",
-                    approach: "Xbox Series Translation Layer",
-                    platforms: ["Windows", "AMD", "NVIDIA"],
-                    scoreOverride: 70.3,
-                    milestoneLabel: "Playable",
-                    fps: "15.8 fps (14.7–16.9)",
-                    memory: "12 GB VRAM • 22 GB RAM",
-                    highlights: ["Cross-vendor Windows support", "Lowest crash rate (0.40/hr)", "73% graphical fidelity"],
-                    blockers: ["Needs draw-call batching for higher FPS"]
-                },
-                {
-                    name: "mandy",
-                    author: "ProjectLeonida",
-                    repo: "https://github.com/ProjectLeonida/mandy",
-                    tier: "tracked",
-                    approach: "Compatibility Layer",
-                    platforms: ["Windows", "NVIDIA", "AMD"],
-                    scoreOverride: 69.6,
-                    milestoneLabel: "Playable",
-                    fps: "16.5 fps (15.6–17.5)",
-                    memory: "12 GB VRAM • 25 GB RAM",
-                    highlights: ["Wide community test pool (217 testers)", "In-world traversal functional"],
-                    blockers: ["1.73 crashes/hr stability bottleneck", "25 GB RAM usage"]
-                },
-                {
-                    name: "Eikkapine's AMD Victory Build",
-                    author: "Eikkapine",
-                    repo: "https://portwatch-vi.xyz/",
-                    tier: "tracked",
-                    approach: "RDNA-Tuned Fork",
-                    platforms: ["Linux", "Windows", "AMD"],
-                    scoreOverride: 66.1,
-                    milestoneLabel: "In-Game",
-                    fps: "14–18 fps",
-                    memory: "12 GB VRAM",
-                    highlights: ["Custom RDNA3/RDNA4 shader patches", "Reduced Vulkan pipeline stalls"],
-                    blockers: ["Awaiting upstream xmem memory fixes"]
-                },
-                {
-                    name: "foxhound",
-                    author: "Community Fork",
-                    repo: "https://portwatch-vi.xyz/",
-                    tier: "tracked",
-                    approach: "Translation Layer",
-                    platforms: ["Windows", "Linux"],
-                    scoreOverride: 65.0,
-                    milestoneLabel: "In-Game",
-                    fps: "12–16 fps",
-                    memory: "12 GB VRAM",
-                    highlights: ["Loads story world & menus"],
-                    blockers: ["Missing volumetric lighting passes"]
-                },
-                {
-                    name: "Five Star Recomp",
-                    author: "Community",
-                    repo: "https://portwatch-vi.xyz/",
-                    tier: "watchlist",
-                    approach: "C# Layer & Toolkit",
-                    platforms: ["Windows"],
-                    scoreOverride: 30.0,
-                    milestoneLabel: "Main Menu / Cutscene Audio",
-                    highlights: ["Opening cutscene title cards, dialogue & audio run at 30 fps"],
-                    blockers: ["3D world geometry does not draw yet"]
+                    fps: "18.5 fps (17.2–19.9)",
+                    memory: "13 GB VRAM • 12 GB RAM",
+                    highlights: ["Boots into open world on Linux/AMD", "88% boot success across tested setups"],
+                    blockers: ["0.34 crashes/hr"]
                 }
             ]
         };
 
         let allEfforts = [];
 
+        function extractEffortsList(parsed) {
+            if (!parsed) return null;
+            if (Array.isArray(parsed)) return parsed;
+
+            // Direct array under common top-level keys
+            for (const key of ["efforts", "builds", "projects", "entries", "items", "leaderboard", "race", "data"]) {
+                if (Array.isArray(parsed[key]) && parsed[key].length > 0) {
+                    return parsed[key];
+                }
+            }
+
+            // Combined tracked + watchlist arrays if split at top level
+            const combined = [];
+            for (const key of ["tracked", "active", "ranked", "watchlist", "experimental", "candidates"]) {
+                if (Array.isArray(parsed[key])) {
+                    parsed[key].forEach(item => {
+                        if (item && typeof item === "object") {
+                            combined.push({
+                                ...item,
+                                tier: item.tier || (["watchlist", "experimental", "candidates"].includes(key) ? "watchlist" : "tracked")
+                            });
+                        }
+                    });
+                }
+            }
+            if (combined.length > 0) return combined;
+
+            return null;
+        }
+
         function computeEffortScore(effort) {
-            if (typeof effort.scoreOverride === 'number') return effort.scoreOverride;
-            if (typeof effort.score === 'number') return effort.score;
-            if (typeof effort.progress === 'number') return effort.progress;
+            for (const key of ["scoreOverride", "score", "progress", "percent", "percentage", "completion", "overallScore"]) {
+                if (typeof effort[key] === "number" && !Number.isNaN(effort[key])) {
+                    return Math.round(effort[key] * 10) / 10;
+                }
+                if (typeof effort[key] === "string") {
+                    const num = parseFloat(effort[key].replace("%", ""));
+                    if (!Number.isNaN(num)) return Math.round(num * 10) / 10;
+                }
+            }
+
+            if (effort.metrics && typeof effort.metrics.score === "number") {
+                return Math.round(effort.metrics.score * 10) / 10;
+            }
 
             const gw = effort.groundwork || {};
             const gwVals = Object.values(gw).filter(v => typeof v === 'number');
@@ -400,6 +358,9 @@
 
         function getMilestoneLabel(effort, score) {
             if (effort.milestoneLabel) return effort.milestoneLabel;
+            if (typeof effort.milestone === "string" && effort.milestone.trim()) return effort.milestone;
+            if (typeof effort.stage === "string" && effort.stage.trim()) return effort.stage;
+            if (typeof effort.statusLabel === "string" && effort.statusLabel.trim()) return effort.statusLabel;
             if (score >= 95) return "Stable";
             if (score >= 85) return "30 FPS";
             if (score >= 70) return "Playable / In-Game";
@@ -411,27 +372,69 @@
 
         function normalizeEffort(raw) {
             const score = computeEffortScore(raw);
-            const repoUrl = raw.repo || raw.url || raw.github || "https://portwatch-vi.xyz/";
-            let author = raw.author || raw.owner || "";
-            if (!author && repoUrl.includes("github.com/")) {
+            const repoUrl = raw.repo || raw.repoUrl || raw.url || raw.github || raw.link || "https://portwatch-vi.xyz/";
+            let author = raw.author || raw.owner || raw.creator || raw.maintainer || "";
+            if (!author && typeof repoUrl === "string" && repoUrl.includes("github.com/")) {
                 const parts = repoUrl.split("github.com/")[1]?.split("/");
                 if (parts && parts[0]) author = parts[0];
             }
 
+            let platforms = [];
+            if (Array.isArray(raw.platforms)) platforms = raw.platforms;
+            else if (typeof raw.platform === "string") platforms = [raw.platform];
+            if (Array.isArray(raw.gpus)) platforms = [...platforms, ...raw.gpus];
+            if (Array.isArray(raw.os)) platforms = [...platforms, ...raw.os];
+            platforms = [...new Set(platforms.filter(Boolean))];
+
+            let fps = null;
+            if (typeof raw.fps === "string") fps = raw.fps;
+            else if (typeof raw.fps === "number") fps = `${raw.fps} fps`;
+            else if (raw.framerate) fps = String(raw.framerate);
+            else if (raw.gta?.fps) fps = `${raw.gta.fps} fps`;
+
+            let memory = null;
+            if (typeof raw.memory === "string") memory = raw.memory;
+            else if (raw.vram || raw.ram) {
+                memory = [raw.vram ? `${raw.vram} VRAM` : null, raw.ram ? `${raw.ram} RAM` : null].filter(Boolean).join(" • ");
+            }
+
+            const highlights = Array.isArray(raw.highlights)
+                ? raw.highlights
+                : Array.isArray(raw.pros)
+                    ? raw.pros
+                    : Array.isArray(raw.notes)
+                        ? raw.notes
+                        : raw.summary
+                            ? [raw.summary]
+                            : raw.description
+                                ? [raw.description]
+                                : [];
+
+            const blockers = Array.isArray(raw.blockers)
+                ? raw.blockers
+                : Array.isArray(raw.cons)
+                    ? raw.cons
+                    : Array.isArray(raw.issues)
+                        ? raw.issues
+                        : [];
+
+            const rawTier = String(raw.tier || raw.category || raw.group || "").toLowerCase();
+            const isWatchlist = rawTier.includes("watch") || rawTier.includes("exp") || rawTier.includes("cand") || (rawTier === "" && score < 40);
+
             return {
-                name: raw.name || raw.title || "Unnamed Build",
+                name: raw.name || raw.title || raw.project || "Unnamed Build",
                 author: author || "Community",
                 repo: repoUrl,
-                tier: raw.tier || (score >= 40 ? "tracked" : "watchlist"),
-                approach: raw.approach || raw.type || "Compatibility / Recomp",
-                platforms: Array.isArray(raw.platforms) ? raw.platforms : (raw.platform ? [raw.platform] : []),
+                tier: isWatchlist ? "watchlist" : "tracked",
+                approach: raw.approach || raw.type || raw.method || "Compatibility / Recomp",
+                platforms,
                 score,
                 milestoneLabel: getMilestoneLabel(raw, score),
-                fps: typeof raw.fps === 'string' ? raw.fps : (raw.gta?.fps ? `${raw.gta.fps} fps` : null),
-                memory: raw.memory || null,
-                highlights: Array.isArray(raw.highlights) ? raw.highlights : (raw.summary ? [raw.summary] : []),
-                blockers: Array.isArray(raw.blockers) ? raw.blockers : [],
-                updatedAt: raw.updatedAt || raw.lastPush || null
+                fps,
+                memory,
+                highlights,
+                blockers,
+                updatedAt: raw.updatedAt || raw.updated_at || raw.lastPush || null
             };
         }
 
@@ -443,13 +446,15 @@
             let data = null;
             let sourceUsed = "Fallback Snapshot";
 
-            for (const url of DATA_SOURCES) {
+            for (const getUrl of DATA_SOURCES) {
+                const url = getUrl();
                 try {
                     const res = await fetch(url, { cache: "no-store" });
                     if (res.ok) {
                         const parsed = await res.json();
-                        if (parsed && Array.isArray(parsed.efforts)) {
-                            data = parsed;
+                        const list = extractEffortsList(parsed);
+                        if (list && list.length > 0) {
+                            data = Array.isArray(parsed) ? { efforts: list } : { ...parsed, efforts: list };
                             if (url.startsWith("./")) sourceUsed = "Local tracker.json";
                             else if (url.includes("allorigins")) sourceUsed = "Live via CORS Proxy";
                             else sourceUsed = "Live PortWatch VI Feed";
@@ -457,7 +462,7 @@
                         }
                     }
                 } catch (err) {
-                    // Try next endpoint
+                    console.warn("Failed source:", url, err);
                 }
             }
 
@@ -475,8 +480,17 @@
                 : "px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-semibold flex items-center gap-2";
             badge.innerHTML = `<span class="w-2 h-2 rounded-full ${isSnapshot ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>${sourceUsed}`;
 
-            const updatedStamp = data.updatedAt || data.generatedAt || new Date().toISOString();
-            document.getElementById('lastUpdatedText').textContent = `Updated: ${new Date(updatedStamp).toLocaleString()}`;
+            const updatedStamp =
+                data.updatedAt ||
+                data.updated_at ||
+                data.lastUpdated ||
+                data.last_updated ||
+                data.generatedAt ||
+                data.timestamp ||
+                new Date().toISOString();
+
+            const parsedDate = new Date(updatedStamp);
+            document.getElementById('lastUpdatedText').textContent = `Updated: ${Number.isNaN(parsedDate.getTime()) ? updatedStamp : parsedDate.toLocaleString()}`;
 
             renderDashboard();
             refreshIcon.classList.remove('fa-spin');
