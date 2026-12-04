@@ -2,9 +2,9 @@ name: Sync PortWatch Tracker
 
 on:
   schedule:
-    # Runs every 30 minutes
+    # Runs every 30 minutes (GitHub Actions schedules may run with slight delays)
     - cron: '*/30 * * * *'
-  workflow_dispatch: # Adds a manual "Run workflow" button in the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,19 +24,49 @@ jobs:
       - name: Fetch latest PortWatch data
         run: |
           mkdir -p data
-          python -c "
-          import urllib.request, json
+          python - <<'EOF'
+          import json
+          import sys
+          import urllib.error
+          import urllib.request
 
           url = 'https://portwatch-vi.xyz/data/tracker.json'
-          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              raw = resp.read().decode('utf-8')
+          req = urllib.request.Request(
+              url,
+              headers={
+                  'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+                  'Accept': 'application/json,text/plain,*/*',
+              },
+          )
 
-          # If the source returns JSON directly, validate and write it:
-          data = json.loads(raw)
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  status = resp.getcode()
+                  ctype = resp.headers.get('Content-Type', '')
+                  raw = resp.read().decode('utf-8', errors='replace')
+                  print(f'HTTP {status} | Content-Type: {ctype} | Bytes: {len(raw)}')
+          except urllib.error.HTTPError as e:
+              body = e.read().decode('utf-8', errors='replace')[:300]
+              print(f'HTTP error {e.code}: {e.reason} | Body: {body}', file=sys.stderr)
+              sys.exit(1)
+          except Exception as e:
+              print(f'Request failed: {e}', file=sys.stderr)
+              sys.exit(1)
+
+          try:
+              data = json.loads(raw)
+          except json.JSONDecodeError as e:
+              print(f'Invalid JSON: {e} | Preview: {raw[:300]}', file=sys.stderr)
+              sys.exit(1)
+
+          if not data:
+              print('Fetched JSON was empty; refusing to overwrite tracker.json', file=sys.stderr)
+              sys.exit(1)
+
           with open('data/tracker.json', 'w', encoding='utf-8') as f:
               json.dump(data, f, indent=2)
-          "
+          print('Wrote data/tracker.json successfully.')
+          EOF
 
       - name: Commit and push if updated
         run: |
@@ -45,6 +75,7 @@ jobs:
           git add data/tracker.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update PortWatch tracker data"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to tracker.json"
