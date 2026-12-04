@@ -153,15 +153,34 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Winty TV • Unlocked</span>
                     </div>
                     <h1 id="activeSeriesTitle" class="font-display text-3xl sm:text-4xl font-extrabold text-white">The Osbournes</h1>
-                    <p id="activeSeriesMeta" class="text-sm text-slate-300">MTV (2002–2005) • 4 Seasons • 52 Episodes</p>
+                    <p id="activeSeriesMeta" class="text-sm text-slate-300">2002–2005 • 4 Seasons • 51 Episodes</p>
                 </div>
 
                 <!-- Series Switcher Pills -->
                 <div id="seriesSwitcher" class="flex flex-wrap gap-2"></div>
             </div>
 
+            <!-- Coming Soon Banner View (Shown when a series is marked comingSoon: true) -->
+            <div id="comingSoonStage" class="hidden glass-card rounded-3xl p-10 sm:p-16 text-center space-y-5 border-amber-400/30">
+                <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center text-3xl mx-auto shadow-lg">
+                    <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <div class="space-y-2 max-w-lg mx-auto">
+                    <span class="px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold uppercase tracking-widest">Coming Soon to Winty TV</span>
+                    <h2 id="comingSoonTitle" class="font-display text-3xl sm:text-4xl font-extrabold text-white pt-1">Trailer Park Boys</h2>
+                    <p id="comingSoonDesc" class="text-sm text-slate-300 leading-relaxed">
+                        Episodes and seasons for Trailer Park Boys are currently being uploaded and will be ready to stream right here soon!
+                    </p>
+                </div>
+                <div class="pt-2">
+                    <button onclick="selectSeries(0)" class="px-5 py-2.5 rounded-xl bg-haze-cyan/15 hover:bg-haze-cyan/25 border border-haze-cyan/40 text-haze-cyan text-xs font-bold transition">
+                        ← Back to The Osbournes
+                    </button>
+                </div>
+            </div>
+
             <!-- Main Player + Episode Playlist Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div id="activePlayerLayout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <!-- Video Player Column -->
                 <div class="lg:col-span-8 glass-card rounded-3xl overflow-hidden space-y-4 p-4 sm:p-6">
                     <div id="playerStage" class="relative aspect-video rounded-2xl bg-midnight-950 border border-white/10 overflow-hidden flex items-center justify-center">
@@ -209,12 +228,12 @@
     <script>
         const WINTY_TV_KEY = "&niEFJ@E*YkKr@*8MvaooIN!t!7v6ads^pFYhJsR!OueZMA7XhGIrRrvkg4pTIEL";
 
-        // Paste your Google Drive share link (".../view?usp=sharing" or ".../view?usp=drive_link") or direct .mp4 URL into streamUrl
         const TV_CATALOG = [
             {
                 id: "the-osbournes",
                 title: "The Osbournes",
-                meta: "2002–2005 • 4 Seasons • 52 Episodes",
+                meta: "2002–2005 • 4 Seasons • 51 Episodes",
+                comingSoon: false,
                 seasons: [
                     {
                         season: 1,
@@ -227,7 +246,7 @@
                             { ep: 5, title: "Tour of Duty", streamUrl: "https://drive.google.com/file/d/1tHNVtW2YBEyH3yARJ2ueteSmabnYUQvg/view?usp=drive_link" },
                             { ep: 6, title: "Trouble in Paradise", streamUrl: "https://drive.google.com/file/d/1kARBPOIdll6qEcV6oJ_7KloFJMfzEVq9/view?usp=drive_link" },
                             { ep: 7, title: "Get Stuffed", streamUrl: "https://drive.google.com/file/d/1-zwkqEpiKe-K9iCqrn15P6P8LRw-YgcK/view?usp=drive_link" },
-                            { ep: 8, title: "No Vagrancy", streamUrl: "https://drive.google.com/file/d/1lvBuvyq-8b6RauO8pQx71DCsmeWDYAXD/view?usp=drive_link" },
+                            { ep: 8, title: "No Vagrancy", streamUrl: "https://drive.google.com/file/d/1lvBuvyq-8bRauO8pQx71DCsmeWDYAXD/view?usp=drive_link" },
                             { ep: 9, title: "A Very Ozzy Christmas", streamUrl: "https://drive.google.com/file/d/1IxGF7w0fB8bR1IKGvP-QjMJvD5EaApki/view?usp=drive_link" },
                             { ep: 10, title: "Dinner with Ozzy", streamUrl: "https://drive.google.com/file/d/1lpP9ppmYxCJHXzXWeCdODKZiUFRNmdcb/view?usp=drive_link" }
                         ]
@@ -236,63 +255,70 @@
                         season: 2,
                         label: "Season 2",
                         episodes: [
-                            { ep: 1, title: "Catching Up with the Osbournes", streamUrl: "" },
-                            { ep: 2, title: "What Goes Up...", streamUrl: "" },
-                            { ep: 3, title: "Must Come Down", streamUrl: "" },
-                            { ep: 4, title: "The Ozz Man and the Sea", streamUrl: "" },
-                            { ep: 5, title: "Beauty and the Bert", streamUrl: "" },
-                            { ep: 6, title: "Smells Like Teen Spirits", streamUrl: "" },
-                            { ep: 7, title: "Meow Means No!!", streamUrl: "" },
-                            { ep: 8, title: "It's a Hard Knock Life", streamUrl: "" },
-                            { ep: 9, title: "Cleanliness Is Next to Ozzyness", streamUrl: "" },
-                            { ep: 10, title: "Viva Ozz Vegas", streamUrl: "" },
-                            { ep: 11, title: "My Big Fat Jewish Wedding", streamUrl: "" },
-                            { ep: 12, title: "What a Boy Wants", streamUrl: "" },
-                            { ep: 13, title: "Flea's a Crowd", streamUrl: "" },
-                            { ep: 14, title: "Run Ozzy Run", streamUrl: "" },
-                            { ep: 15, title: "Fists of Fury", streamUrl: "" },
-                            { ep: 16, title: "Mama, I'm Staying Home", streamUrl: "" },
-                            { ep: 17, title: "Tennis Racket", streamUrl: "" },
-                            { ep: 18, title: "A Little Ditty About Jack and Brieann", streamUrl: "" },
-                            { ep: 19, title: "Angler Management", streamUrl: "" },
-                            { ep: 20, title: "Bye Bye Babies", streamUrl: "" },
-                            { ep: 21, title: "Ozz Well That Ends Well", streamUrl: "" },
-                            { ep: 22, title: "The Osbourne Family Christmas Special", streamUrl: "" }
+                            { ep: 1, title: "Catching Up with the Osbournes", streamUrl: "https://drive.google.com/file/d/1Dsa0x8AyzGqvEk7KPtvYNCCQKwgU2MQG/view?usp=drive_link" },
+                            { ep: 2, title: "What Goes Up...", streamUrl: "https://drive.google.com/file/d/13cjIAEZS-8ERDLMw0EVOcgxgeCh5zr7w/view?usp=drive_link" },
+                            { ep: 3, title: "Must Come Down", streamUrl: "https://drive.google.com/file/d/16KkbR45WjKMCquB9epI2bVQcTm8wcGv8/view?usp=drive_link" },
+                            { ep: 4, title: "The Ozz Man and the Sea", streamUrl: "https://drive.google.com/file/d/1mFcV0aVLgJLxyXBdWqOFv7PUHGoNFJoQ/view?usp=drive_link" },
+                            { ep: 5, title: "Beauty and the Bert", streamUrl: "https://drive.google.com/file/d/1cCg_rjcxvJlXQOJcsEaL9EV36h569wnu/view?usp=drive_link" },
+                            { ep: 6, title: "Smells Like Teen Spirits", streamUrl: "https://drive.google.com/file/d/1u-4VpqeP67zYQydIG0ZSmB8T65u-_nVL/view?usp=drive_link" },
+                            { ep: 7, title: "Meow Means No!!", streamUrl: "https://drive.google.com/file/d/1aTypePQv6_dCU_vxo8AypYpI6IG21wmz/view?usp=drive_link" },
+                            { ep: 8, title: "It's a Hard Knock Life", streamUrl: "https://drive.google.com/file/d/1TcXORpEfSJiLIS-EcOmubF-b5Gto9S5h/view?usp=drive_link" },
+                            { ep: 9, title: "Cleanliness Is Next to Ozzyness", streamUrl: "https://drive.google.com/file/d/1T7obJwL1-UeotQALuDIBxEQprc5fW53X/view?usp=drive_link" },
+                            { ep: 10, title: "Viva Ozz Vegas", streamUrl: "https://drive.google.com/file/d/1GrqRQsMTjKpCqFZK5UbIOtPkaFhnyDPT/view?usp=drive_link" },
+                            { ep: 11, title: "My Big Fat Jewish Wedding", streamUrl: "https://drive.google.com/file/d/1f49k21pApswrPsJ64tU9o_HDKERoyDl_/view?usp=drive_link" },
+                            { ep: 12, title: "What a Boy Wants", streamUrl: "https://drive.google.com/file/d/1ItAp5_V69C1SaljlEg8o0hnF-NpmVCN1/view?usp=drive_link" },
+                            { ep: 13, title: "Flea's a Crowd", streamUrl: "https://drive.google.com/file/d/1ZN1uzdO67ILFHryqfEj87WYdBC5D9Ok7/view?usp=drive_link" },
+                            { ep: 14, title: "Run Ozzy Run", streamUrl: "https://drive.google.com/file/d/1rZAZyoYnlfRMPp-tSuomzDgnGjlReNVV/view?usp=drive_link" },
+                            { ep: 15, title: "Fists of Fury", streamUrl: "https://drive.google.com/file/d/1R9EwsFqTU8k-3-m5u1IAyq7edvabgfpZ/view?usp=drive_link" },
+                            { ep: 16, title: "Mama, I'm Staying Home", streamUrl: "https://drive.google.com/file/d/1YpgHIo8-dN2ea3kTU3A8Swt8OSWcdXpS/view?usp=drive_link" },
+                            { ep: 17, title: "Tennis Racket", streamUrl: "https://drive.google.com/file/d/1qE3qBwTJ9GtTTd4_OJ6BrFztyooGesPq/view?usp=drive_link" },
+                            { ep: 18, title: "A Little Ditty About Jack and Brieann", streamUrl: "https://drive.google.com/file/d/1Bkx_dr9u1XVK4H4rURtEYno6fn_ZPsUA/view?usp=drive_link" },
+                            { ep: 19, title: "Angler Management", streamUrl: "https://drive.google.com/file/d/1APnxymyk6BuZ-viahRAHqGFqc8z0rURk/view?usp=drive_link" },
+                            { ep: 20, title: "Bye Bye Babies", streamUrl: "https://drive.google.com/file/d/1Rk-Fm6k0NCfTURWx_b-Qw7a9pekX9Dev/view?usp=drive_link" },
+                            { ep: 21, title: "Ozz Well That Ends Well", streamUrl: "https://drive.google.com/file/d/1hdGvTaBJ0OrOF2Had811Lb_GaImivU0U/view?usp=drive_link" }
                         ]
                     },
                     {
                         season: 3,
                         label: "Season 3",
                         episodes: [
-                            { ep: 1, title: "The Show Must Go Oz", streamUrl: "" },
-                            { ep: 2, title: "Car Jacked", streamUrl: "" },
-                            { ep: 3, title: "Rebel Without an Ozz", streamUrl: "" },
-                            { ep: 4, title: "Return of the Ring", streamUrl: "" },
-                            { ep: 5, title: "The Accidental Tourist", streamUrl: "" },
-                            { ep: 6, title: "The English Patient", streamUrl: "" },
-                            { ep: 7, title: "Scent of a Woman", streamUrl: "" },
-                            { ep: 8, title: "Pain in the Neck", streamUrl: "" },
-                            { ep: 9, title: "Ozzy Knows Best", streamUrl: "" },
-                            { ep: 10, title: "Valentine Daze", streamUrl: "" }
+                            { ep: 1, title: "The Show Must Go Oz", streamUrl: "https://drive.google.com/file/d/1EcBmc_d7iHrhQvwt5P_msY_2JdGBJ5Dy/view?usp=drive_link" },
+                            { ep: 2, title: "Car Jacked", streamUrl: "https://drive.google.com/file/d/1U-TdYmjYzXALV3mSTexde_UeT-uhTIF-/view?usp=drive_link" },
+                            { ep: 3, title: "Rebel Without an Ozz", streamUrl: "https://drive.google.com/file/d/12nnijWz3ZMgQqplr2Pm24dQLsmvEwOUt/view?usp=drive_link" },
+                            { ep: 4, title: "Return of the Ring", streamUrl: "https://drive.google.com/file/d/1nyitH4u1baCpIbhO2zacugQkJliwXzLL/view?usp=drive_link" },
+                            { ep: 5, title: "The Accidental Tourist", streamUrl: "https://drive.google.com/file/d/14_PRbV4-PVp9Trr3azgYIZVqM0_3Ygs2/view?usp=drive_link" },
+                            { ep: 6, title: "The English Patient", streamUrl: "https://drive.google.com/file/d/1IbQE54L-a0xpkd5xeCpJUpoWQV5Ac5dw/view?usp=drive_link" },
+                            { ep: 7, title: "Scent of a Woman", streamUrl: "https://drive.google.com/file/d/1u0TNWo2zK3bVOH6uw8tQwlVhnUGUwuU-/view?usp=drive_link" },
+                            { ep: 8, title: "Pain in the Neck", streamUrl: "https://drive.google.com/file/d/1xreorrxHz33w1vgC36_N4YA7G9iSZxrv/view?usp=drive_link" },
+                            { ep: 9, title: "Ozzy Knows Best", streamUrl: "https://drive.google.com/file/d/17YhfM62mrOCjBpnAYzsI9yFPYllp8Pmg/view?usp=drive_link" },
+                            { ep: 10, title: "Valentine Daze", streamUrl: "https://drive.google.com/file/d/1tWgNW58Cw9_7WlDIMDabMOtfTy_GUX15/view?usp=drive_link" }
                         ]
                     },
                     {
                         season: 4,
                         label: "Season 4",
                         episodes: [
-                            { ep: 1, title: "Sleepless in Beverly Hills", streamUrl: "" },
-                            { ep: 2, title: "Have Ozz Will Travel", streamUrl: "" },
-                            { ep: 3, title: "Hawaii Five Ozz", streamUrl: "" },
-                            { ep: 4, title: "Kelly Interrupted", streamUrl: "" },
-                            { ep: 5, title: "28 Days Later", streamUrl: "" },
-                            { ep: 6, title: "Charity Case", streamUrl: "" },
-                            { ep: 7, title: "Number One Fan", streamUrl: "" },
-                            { ep: 8, title: "Lozt in Translation", streamUrl: "" },
-                            { ep: 9, title: "The Show Must Go Off!", streamUrl: "" },
-                            { ep: 10, title: "A Farewell to Ozz", streamUrl: "" }
+                            { ep: 1, title: "Sleepless in Beverly Hills", streamUrl: "https://drive.google.com/file/d/1UW-9UTR3vjjdf87q1nvaTFVx0Wnj379t/view?usp=drive_link" },
+                            { ep: 2, title: "Have Ozz Will Travel", streamUrl: "https://drive.google.com/file/d/1ZQfaFP_p9wFaOl2qdmCH2h_T90JkeNnb/view?usp=drive_link" },
+                            { ep: 3, title: "Hawaii Five Ozz", streamUrl: "https://drive.google.com/file/d/1_imEHICqNwvtQg7-dI4EdtFurbbhVdn-/view?usp=drive_link" },
+                            { ep: 4, title: "Kelly Interrupted", streamUrl: "https://drive.google.com/file/d/1FJAjBMoqL4zuHfSZfggI2G3sDLvXWAna/view?usp=drive_link" },
+                            { ep: 5, title: "28 Days Later", streamUrl: "https://drive.google.com/file/d/1XMe2xrA9aGw2ji4Ol2BFBfM3zRBhgZr6/view?usp=drive_link" },
+                            { ep: 6, title: "Charity Case", streamUrl: "https://drive.google.com/file/d/1RD4EVj6s57hSJPMiKW0JD4eiLdAvMapb/view?usp=drive_link" },
+                            { ep: 7, title: "Number One Fan", streamUrl: "https://drive.google.com/file/d/1XFMlmbbVrfZlRaOiHK0w0RF_lXt_MAUV/view?usp=drive_link" },
+                            { ep: 8, title: "Lozt in Translation", streamUrl: "https://drive.google.com/file/d/1kdivmoBOqpqRHWxWAGiHtAMdNSEaX4hV/view?usp=drive_link" },
+                            { ep: 9, title: "The Show Must Go Off!", streamUrl: "https://drive.google.com/file/d/1-pyZR8ihfmEFrrJmEkoKZUFB7Vxz40wV/view?usp=drive_link" },
+                            { ep: 10, title: "A Farewell to Ozz", streamUrl: "https://drive.google.com/file/d/1l9LT1s0rOAbMhyMWQ8h7BfCxsc-zc0WI/view?usp=drive_link" }
                         ]
                     }
                 ]
+            },
+            {
+                id: "trailer-park-boys",
+                title: "Trailer Park Boys",
+                meta: "Coming Soon to Winty TV",
+                comingSoon: true,
+                comingSoonDesc: "Sunnyvale's finest is on the way! All seasons and episodes of Trailer Park Boys will be added here soon.",
+                seasons: []
             }
         ];
 
@@ -359,18 +385,41 @@
 
         function renderTvStudio(autoplay = false) {
             const series = TV_CATALOG[activeSeriesIndex];
-            const season = series.seasons[activeSeasonIndex];
-            const episode = season.episodes[activeEpisodeIndex] || season.episodes[0];
 
             document.getElementById('activeSeriesTitle').textContent = series.title;
             document.getElementById('activeSeriesMeta').textContent = series.meta;
 
             // Series switcher
-            document.getElementById('seriesSwitcher').innerHTML = TV_CATALOG.map((s, idx) => `
-                <button onclick="selectSeries(${idx})" class="px-4 py-2 rounded-xl text-xs font-bold transition ${idx === activeSeriesIndex ? 'bg-haze-cyan text-midnight-950' : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'}">
-                    ${s.title}
-                </button>
-            `).join('');
+            document.getElementById('seriesSwitcher').innerHTML = TV_CATALOG.map((s, idx) => {
+                const isSelected = idx === activeSeriesIndex;
+                const badge = s.comingSoon
+                    ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${isSelected ? 'bg-midnight-950/20 text-midnight-950' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'}">Soon</span>`
+                    : '';
+                return `
+                    <button onclick="selectSeries(${idx})" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center ${isSelected ? 'bg-haze-cyan text-midnight-950' : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'}">
+                        <span>${s.title}</span>
+                        ${badge}
+                    </button>
+                `;
+            }).join('');
+
+            const comingSoonStage = document.getElementById('comingSoonStage');
+            const activePlayerLayout = document.getElementById('activePlayerLayout');
+
+            if (series.comingSoon || !series.seasons.length) {
+                document.getElementById('playerStage').innerHTML = '';
+                document.getElementById('comingSoonTitle').textContent = series.title;
+                document.getElementById('comingSoonDesc').textContent = series.comingSoonDesc || `${series.title} is coming soon to Winty TV!`;
+                activePlayerLayout.classList.add('hidden');
+                comingSoonStage.classList.remove('hidden');
+                return;
+            }
+
+            comingSoonStage.classList.add('hidden');
+            activePlayerLayout.classList.remove('hidden');
+
+            const season = series.seasons[activeSeasonIndex];
+            const episode = season.episodes[activeEpisodeIndex] || season.episodes[0];
 
             // Season tabs
             document.getElementById('seasonTabs').innerHTML = series.seasons.map((sea, idx) => `
