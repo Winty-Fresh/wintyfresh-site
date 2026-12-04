@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winty TV • WintyFresh~💜 Streaming Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        midnight: {
+                            950: '#070b12',
+                            900: '#0B111A',
+                            800: '#121b29',
+                            700: '#1b283b',
+                        },
+                        haze: {
+                            slate: '#5C6268',
+                            cream: '#E2D9C8',
+                            royal: '#1347A8',
+                            cyan: '#19B5D8',
+                            obsidian: '#141619',
+                            blush: '#E5A9A9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B111A;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(18, 27, 41, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(25, 181, 216, 0.16);
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+        }
+        .ambient-bg {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(19, 71, 168, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(25, 181, 216, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(19, 71, 168, 0.14) 0%, transparent 50%);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #070b12; }
+        ::-webkit-scrollbar-thumb { background: #1b283b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #19B5D8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-haze-cyan/30 selection:text-white relative min-h-screen">
+
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <div class="fixed inset-0 ambient-bg pointer-events-none z-0"></div>
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-midnight-950/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-haze-royal to-haze-cyan p-[1px] shadow-md shadow-haze-royal/30 group-hover:scale-105 transition">
+                    <div class="w-full h-full rounded-[11px] bg-midnight-900 flex items-center justify-center text-haze-cyan">
+                        <i class="fa-solid fa-tv text-sm"></i>
+                    </div>
+                </div>
+                <div class="leading-tight whitespace-nowrap">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block">Winty TV</span>
+                    <span class="text-[11px] font-medium text-haze-cyan tracking-wider uppercase block">WintyFresh~💜 Stream</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-left text-xs text-haze-cyan"></i>
+                    <span>Main Site</span>
+                </a>
+                <button id="lockTvBtn" onclick="lockWintyTv()" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                    <span>Lock</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-24">
+
+        <!-- =====================================================================
+             ENCRYPTED LANDING GATE
+             ===================================================================== -->
+        <section id="tvLockScreen" class="max-w-xl mx-auto mt-6 sm:mt-12">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6 border-haze-cyan/30">
+                <div class="w-16 h-16 rounded-2xl bg-haze-royal/25 border border-haze-cyan/40 text-haze-cyan flex items-center justify-center text-3xl mx-auto shadow-lg shadow-haze-royal/20">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-haze-cyan/15 border border-haze-cyan/30 text-haze-cyan text-[11px] font-bold uppercase tracking-widest">Protected Streaming Page</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white pt-1">Welcome to Winty TV</h1>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Enter your access key to unlock the series catalog, seasons, and video player.
+                    </p>
+                </div>
+
+                <form id="tvUnlockForm" class="space-y-3.5 text-left">
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="tvKeyInput"
+                            placeholder="Enter Winty TV access key..."
+                            autocomplete="off"
+                            class="w-full pl-4 pr-12 py-3.5 rounded-xl bg-midnight-950/90 border border-white/15 focus:border-haze-cyan focus:outline-none text-xs sm:text-sm font-mono text-white placeholder-slate-500 transition"
+                        >
+                        <button type="button" onclick="toggleTvKeyVisibility()" title="Show/Hide Key" class="absolute right-3.5 text-slate-400 hover:text-haze-cyan transition">
+                            <i id="tvKeyEye" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="tvKeyError" class="hidden text-xs font-semibold text-rose-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Incorrect key. Please try again.</span>
+                    </p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-haze-royal to-haze-cyan hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-haze-royal/30 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Unlock Winty TV</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             UNLOCKED STREAMING STUDIO
+             ===================================================================== -->
+        <section id="tvStudio" class="hidden space-y-8">
+            <!-- Series Selector Header -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-haze-cyan">Winty TV • Unlocked</span>
+                    </div>
+                    <h1 id="activeSeriesTitle" class="font-display text-3xl sm:text-4xl font-extrabold text-white">The Osbournes</h1>
+                    <p id="activeSeriesMeta" class="text-sm text-slate-300">MTV (2002–2005) • 4 Seasons • 52 Episodes</p>
+                </div>
+
+                <!-- Series Switcher Pills -->
+                <div id="seriesSwitcher" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Main Player + Episode Playlist Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Video Player Column -->
+                <div class="lg:col-span-8 glass-card rounded-3xl overflow-hidden space-y-4 p-4 sm:p-6">
+                    <div class="relative aspect-video rounded-2xl bg-midnight-950 border border-white/10 overflow-hidden flex items-center justify-center">
+                        <video
+                            id="tvVideoPlayer"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            class="w-full h-full object-contain bg-black"
+                        >
+                            Your browser does not support HTML5 video playback.
+                        </video>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <div>
+                            <span id="nowPlayingTag" class="text-xs font-mono font-semibold text-haze-cyan">SEASON 1 • EPISODE 1</span>
+                            <h2 id="nowPlayingTitle" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">There Goes the Neighborhood</h2>
+                            <p id="nowPlayingUrlHint" class="text-xs font-mono text-slate-400 mt-1 truncate">Stream URL: (set streamUrl in TV_CATALOG)</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="stepEpisode(-1)" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-backward-step"></i>
+                                <span>Prev</span>
+                            </button>
+                            <button onclick="stepEpisode(1)" class="px-3.5 py-2 rounded-xl bg-haze-cyan/15 hover:bg-haze-cyan/25 border border-haze-cyan/35 text-xs font-semibold text-haze-cyan flex items-center gap-1.5 transition">
+                                <span>Next</span>
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="streamNoticeBox" class="p-3.5 rounded-2xl bg-midnight-950/80 border border-white/10 text-xs text-slate-300 flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info text-haze-cyan mt-0.5"></i>
+                        <span>
+                            To stream your files, paste each episode's direct video link into <code class="text-haze-cyan font-mono">streamUrl</code> inside <code class="text-haze-cyan font-mono">TV_CATALOG</code>. Tip: if your files are hosted on another domain, make sure CORS headers allow browser playback.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Season Tabs & Episode List Column -->
+                <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-400 block">Select Season</label>
+                        <div id="seasonTabs" class="grid grid-cols-4 gap-2"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span class="font-bold uppercase tracking-widest">Episodes</span>
+                            <span id="seasonEpisodeCount" class="font-mono text-haze-cyan">10 eps</span>
+                        </div>
+                        <div id="episodeList" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const WINTY_TV_KEY = "&niEFJ@E*YkKr@*8MvaooIN!t!7v6ads^pFYhJsR!OueZMA7XhGIrRrvkg4pTIEL";
+
+        // Replace each episode's streamUrl with your actual hosted video link (.mp4 / stream URL)
+        const TV_CATALOG = [
+            {
+                id: "the-osbournes",
+                title: "The Osbournes",
+                meta: "2002–2005 • 4 Seasons • 52 Episodes",
+                seasons: [
+                    {
+                        season: 1,
+                        label: "Season 1",
+                        episodes: [
+                            { ep: 1, title: "There Goes the Neighborhood", streamUrl: "" },
+                            { ep: 2, title: "Bark at the Moon", streamUrl: "" },
+                            { ep: 3, title: "For the Record", streamUrl: "" },
+                            { ep: 4, title: "Won't You Be My Neighbor?", streamUrl: "" },
+                            { ep: 5, title: "Tour of Duty", streamUrl: "" },
+                            { ep: 6, title: "Trouble in Paradise", streamUrl: "" },
+                            { ep: 7, title: "Get Stuffed", streamUrl: "" },
+                            { ep: 8, title: "No Vagrancy", streamUrl: "" },
+                            { ep: 9, title: "A Very Ozzy Christmas", streamUrl: "" },
+                            { ep: 10, title: "Dinner with Ozzy", streamUrl: "" }
+                        ]
+                    },
+                    {
+                        season: 2,
+                        label: "Season 2",
+                        episodes: [
+                            { ep: 1, title: "Catching Up with the Osbournes", streamUrl: "" },
+                            { ep: 2, title: "What Goes Up...", streamUrl: "" },
+                            { ep: 3, title: "Must Come Down", streamUrl: "" },
+                            { ep: 4, title: "The Ozz Man and the Sea", streamUrl: "" },
+                            { ep: 5, title: "Beauty and the Bert", streamUrl: "" },
+                            { ep: 6, title: "Smells Like Teen Spirits", streamUrl: "" },
+                            { ep: 7, title: "Meow Means No!!", streamUrl: "" },
+                            { ep: 8, title: "It's a Hard Knock Life", streamUrl: "" },
+                            { ep: 9, title: "Cleanliness Is Next to Ozzyness", streamUrl: "" },
+                            { ep: 10, title: "Viva Ozz Vegas", streamUrl: "" },
+                            { ep: 11, title: "My Big Fat Jewish Wedding", streamUrl: "" },
+                            { ep: 12, title: "What a Boy Wants", streamUrl: "" },
+                            { ep: 13, title: "Flea's a Crowd", streamUrl: "" },
+                            { ep: 14, title: "Run Ozzy Run", streamUrl: "" },
+                            { ep: 15, title: "Fists of Fury", streamUrl: "" },
+                            { ep: 16, title: "Mama, I'm Staying Home", streamUrl: "" },
+                            { ep: 17, title: "Tennis Racket", streamUrl: "" },
+                            { ep: 18, title: "A Little Ditty About Jack and Brieann", streamUrl: "" },
+                            { ep: 19, title: "Angler Management", streamUrl: "" },
+                            { ep: 20, title: "Bye Bye Babies", streamUrl: "" },
+                            { ep: 21, title: "Ozz Well That Ends Well", streamUrl: "" },
+                            { ep: 22, title: "The Osbourne Family Christmas Special", streamUrl: "" }
+                        ]
+                    },
+                    {
+                        season: 3,
+                        label: "Season 3",
+                        episodes: [
+                            { ep: 1, title: "The Show Must Go Oz", streamUrl: "" },
+                            { ep: 2, title: "Car Jacked", streamUrl: "" },
+                            { ep: 3, title: "Rebel Without an Ozz", streamUrl: "" },
+                            { ep: 4, title: "Return of the Ring", streamUrl: "" },
+                            { ep: 5, title: "The Accidental Tourist", streamUrl: "" },
+                            { ep: 6, title: "The English Patient", streamUrl: "" },
+                            { ep: 7, title: "Scent of a Woman", streamUrl: "" },
+                            { ep: 8, title: "Pain in the Neck", streamUrl: "" },
+                            { ep: 9, title: "Ozzy Knows Best", streamUrl: "" },
+                            { ep: 10, title: "Valentine Daze", streamUrl: "" }
+                        ]
+                    },
+                    {
+                        season: 4,
+                        label: "Season 4",
+                        episodes: [
+                            { ep: 1, title: "Sleepless in Beverly Hills", streamUrl: "" },
+                            { ep: 2, title: "Have Ozz Will Travel", streamUrl: "" },
+                            { ep: 3, title: "Hawaii Five Ozz", streamUrl: "" },
+                            { ep: 4, title: "Kelly Interrupted", streamUrl: "" },
+                            { ep: 5, title: "28 Days Later", streamUrl: "" },
+                            { ep: 6, title: "Charity Case", streamUrl: "" },
+                            { ep: 7, title: "Number One Fan", streamUrl: "" },
+                            { ep: 8, title: "Lozt in Translation", streamUrl: "" },
+                            { ep: 9, title: "The Show Must Go Off!", streamUrl: "" },
+                            { ep: 10, title: "A Farewell to Ozz", streamUrl: "" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let activeSeriesIndex = 0;
+        let activeSeasonIndex = 0;
+        let activeEpisodeIndex = 0;
+
+        function toggleTvKeyVisibility() {
+            const input = document.getElementById('tvKeyInput');
+            const eye = document.getElementById('tvKeyEye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.className = 'fa-regular fa-eye-slash';
+            } else {
+                input.type = 'password';
+                eye.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function unlockWintyTv() {
+            document.getElementById('tvLockScreen').classList.add('hidden');
+            document.getElementById('tvStudio').classList.remove('hidden');
+            document.getElementById('lockTvBtn').classList.remove('hidden');
+            renderTvStudio();
+        }
+
+        function lockWintyTv() {
+            const player = document.getElementById('tvVideoPlayer');
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+
+            document.getElementById('tvKeyInput').value = '';
+            document.getElementById('tvKeyInput').type = 'password';
+            document.getElementById('tvKeyEye').className = 'fa-regular fa-eye';
+            document.getElementById('tvStudio').classList.add('hidden');
+            document.getElementById('lockTvBtn').classList.add('hidden');
+            document.getElementById('tvLockScreen').classList.remove('hidden');
+        }
+
+        document.getElementById('tvUnlockForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('tvKeyInput').value.trim();
+            const err = document.getElementById('tvKeyError');
+            if (val === WINTY_TV_KEY) {
+                err.classList.add('hidden');
+                unlockWintyTv();
+            } else {
+                err.classList.remove('hidden');
+            }
+        });
+
+        function renderTvStudio() {
+            const series = TV_CATALOG[activeSeriesIndex];
+            const season = series.seasons[activeSeasonIndex];
+            const episode = season.episodes[activeEpisodeIndex] || season.episodes[0];
+
+            document.getElementById('activeSeriesTitle').textContent = series.title;
+            document.getElementById('activeSeriesMeta').textContent = series.meta;
+
+            // Series switcher
+            const seriesSwitcher = document.getElementById('seriesSwitcher');
+            seriesSwitcher.innerHTML = TV_CATALOG.map((s, idx) => `
+                <button onclick="selectSeries(${idx})" class="px-4 py-2 rounded-xl text-xs font-bold transition ${idx === activeSeriesIndex ? 'bg-haze-cyan text-midnight-950' : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'}">
+                    ${s.title}
+                </button>
+            `).join('');
+
+            // Season tabs
+            const seasonTabs = document.getElementById('seasonTabs');
+            seasonTabs.innerHTML = series.seasons.map((sea, idx) => `
+                <button onclick="selectSeason(${idx})" class="py-2 px-2.5 rounded-xl text-xs font-bold transition ${idx === activeSeasonIndex ? 'bg-gradient-to-r from-haze-royal to-haze-cyan text-white shadow-md' : 'bg-midnight-950/80 hover:bg-white/10 text-slate-300 border border-white/10'}">
+                    S${sea.season}
+                </button>
+            `).join('');
+
+            document.getElementById('seasonEpisodeCount').textContent = `${season.episodes.length} eps`;
+
+            // Episode list
+            const epList = document.getElementById('episodeList');
+            epList.innerHTML = season.episodes.map((epItem, idx) => {
+                const isSelected = idx === activeEpisodeIndex;
+                return `
+                    <button onclick="selectEpisode(${idx})" class="w-full text-left p-3 rounded-2xl border transition flex items-center justify-between gap-3 ${isSelected ? 'bg-haze-cyan/15 border-haze-cyan/50 text-white' : 'bg-midnight-950/65 hover:bg-white/5 border-white/5 text-slate-300'}">
+                        <div class="min-w-0">
+                            <span class="text-[11px] font-mono ${isSelected ? 'text-haze-cyan font-bold' : 'text-slate-400'}">E${String(epItem.ep).padStart(2, '0')}</span>
+                            <p class="text-sm font-semibold truncate">${epItem.title}</p>
+                        </div>
+                        <i class="fa-solid ${epItem.streamUrl ? 'fa-circle-play text-haze-cyan' : 'fa-video-slash text-slate-600'} shrink-0"></i>
+                    </button>
+                `;
+            }).join('');
+
+            // Player details
+            document.getElementById('nowPlayingTag').textContent = `SEASON ${season.season} • EPISODE ${episode.ep}`;
+            document.getElementById('nowPlayingTitle').textContent = episode.title;
+            document.getElementById('nowPlayingUrlHint').textContent = episode.streamUrl
+                ? `Stream URL: ${episode.streamUrl}`
+                : "Stream URL: (empty — add episode link in TV_CATALOG)";
+
+            const player = document.getElementById('tvVideoPlayer');
+            if (episode.streamUrl) {
+                if (player.getAttribute('src') !== episode.streamUrl) {
+                    player.src = episode.streamUrl;
+                    player.load();
+                }
+            } else {
+                player.pause();
+                player.removeAttribute('src');
+                player.load();
+            }
+        }
+
+        function selectSeries(idx) {
+            activeSeriesIndex = idx;
+            activeSeasonIndex = 0;
+            activeEpisodeIndex = 0;
+            renderTvStudio();
+        }
+
+        function selectSeason(idx) {
+            activeSeasonIndex = idx;
+            activeEpisodeIndex = 0;
+            renderTvStudio();
+        }
+
+        function selectEpisode(idx) {
+            activeEpisodeIndex = idx;
+            renderTvStudio();
+            const ep = TV_CATALOG[activeSeriesIndex].seasons[activeSeasonIndex].episodes[activeEpisodeIndex];
+            if (ep.streamUrl) {
+                document.getElementById('tvVideoPlayer').play().catch(() => {});
+            }
+        }
+
+        function stepEpisode(delta) {
+            const episodes = TV_CATALOG[activeSeriesIndex].seasons[activeSeasonIndex].episodes;
+            const nextIdx = activeEpisodeIndex + delta;
+            if (nextIdx >= 0 && nextIdx < episodes.length) {
+                selectEpisode(nextIdx);
+            }
+        }
+
+        // Subtle falling snow matching your site
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let flakes = [];
+        function resizeSnow() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        function initSnow() {
+            flakes = Array.from({ length: Math.min(60, Math.floor(window.innerWidth / 20)) }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.2 + 0.8,
+                vy: Math.random() * 0.6 + 0.2,
+                vx: (Math.random() - 0.5) * 0.3,
+                a: Math.random() * 0.45 + 0.15
+            }));
+        }
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            flakes.forEach(f => {
+                f.y += f.vy; f.x += f.vx;
+                if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(25, 181, 216, ${f.a})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawSnow);
+        }
+        window.addEventListener('resize', () => { resizeSnow(); initSnow(); });
+        window.onload = () => { resizeSnow(); initSnow(); drawSnow(); };
+    </script>
+</body>
+</html>
